@@ -1,19 +1,12 @@
-#include "gtest/gtest.h"
 #include <fstream>
 #include <string>
+#include "Exceptions.h"
+#include "gtest/gtest.h"
 /**
 * GameFileOpens: Tests that the main game file will open.
 */
 TEST(SaveGame, GameFileOpens) {
-  const std::string gameFile = "testfiles/gamedata.dat";
-  std::ofstream game(gameFile);
-  if(game) {
-    std::cout << "Good" << std::endl;
-    game.put('Test');
-    game.close();
-  } else {
-  }
-  game.close();
+
 }
 
 /**
