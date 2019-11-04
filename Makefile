@@ -18,9 +18,7 @@ STATIC_ANALYSIS = cppcheck
 
 STYLE_CHECK = cpplint.py
 
-<<<<<<< HEAD
 PROGRAM_TEST = gameTest
-=======
 STATIC_ANALYSIS = cppcheck
 
 STYLE_CHECK = cpplint.py
@@ -29,10 +27,9 @@ GCOV = gcov
 LCOV = lcov
 COVERAGE_RESULTS = results.coverage
 COVERAGE_DIR = coverage
->>>>>>> savegame
 
 .PHONY: all
-all: $(PROGRAM_TEST) memcheck docs static style
+all: $(PROGRAM_TEST) test memcheck docs static style
 
 # default rule for compiling .cc to .o
 %.o: %.cpp
@@ -46,6 +43,9 @@ clean:
 $(PROGRAM_TEST): $(TEST_DIR) $(SRC_DIR)
 	$(CXX) $(CXXFLAGS) -o $(PROGRAM_TEST) $(INCLUDE) \
 	$(TEST_DIR)/*.cpp $(SRC_DIR)/*.cpp $(LINKFLAGS)
+
+test: $(PROGRAM_TEST)
+		$(PROGRAM_TEST)
 
 memcheck: $(PROGRAM_TEST)
 	valgrind --tool=memcheck --leak-check=yes $(PROGRAM_TEST)

@@ -1,0 +1,28 @@
+build:
+  stage: build
+  script:
+    - make test
+  artifacts:
+    path:
+      - test
+
+test:
+  stage: test
+  script:
+    - test
+
+pages:
+  stage: deploy
+  dependencies:
+    - test
+  script:
+    - make memcheck
+    - make coverage
+    - make static
+    - make style
+    - make docs
+  artifacts:
+    paths:
+      - coverage
+      - docs
+    expire_in: 14 days

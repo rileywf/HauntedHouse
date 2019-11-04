@@ -1,8 +1,6 @@
 #include "Character.h"
 #include "Exceptions.h"
 
-
-
 void Character::setHP(const int& h) {
   if (h < 0 || h > 100)
     throw illegal_stat_error("HP can only be between 0 and 100");
