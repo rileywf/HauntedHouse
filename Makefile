@@ -1,5 +1,9 @@
+PROJECT_DIR = Mizar
+PROGRAM_TEST = test
+PROGRAM_GAME = game
+
 CXX = g++
-CXXFLAGS = -std=c++0x -g
+CCFLAGS = -std=c++0x -g -fprofile-arcs -ftest-coverage
 
 LINKFLAGS = -lgtest
 
@@ -25,23 +29,17 @@ all: $(PROGRAM_TEST) memcheck docs static style
 
 .PHONY: clean
 clean:
-	rm -rf *~ $(SRC)/*.o $(TEST_SRC)/*.o \
-	$(PROGRAM_TEST) $(MEMCHECK_RESULTS) \
-	docs html obj bin
+	rm -rf *~ $(SRC)/*.o $(TEST_DIR)/$(TEST_OUTPUT_FILE) \
+	*.gcov *.gcda *.gcno *.orig *.bak
 
-$(PROGRAM_TEST): $(TEST_DIR)
+$(PROGRAM_TEST): $(TEST_DIR) $(SRC_DIR)
 	$(CXX) $(CXXFLAGS) -o $(PROGRAM_TEST) $(INCLUDE) \
 	$(TEST_DIR)/*.cpp $(SRC_DIR)/*.cpp $(LINKFLAGS)
-	$(PROGRAM_TEST)
 
-memcheck: $(PROGRAM_TEST)
-	valgrind --tool=memcheck --leak-check=yes $(PROGRAM_TEST)
+$(PROGRAM_GAME): $(GAME_SRC_DIR) $(SRC_DIR)
+	$(CXX) $(CXXFLAGS) -o $(PROGRAM_GAME) $(INCLUDE) \
+	$(GAME_SRC_DIR)/*.cpp $(SRC_DIR)/*.cpp
 
-static: ${SRC_DIR} ${TEST_DIR}
-	${STATIC_ANALYSIS} --verbose --enable=all ${TEST_DIR} ${SRC_INCLUDE} --suppress=missingInclude
-
-style: ${TEST_DIR} ${SRC_INCLUDE}
-	${STYLE_CHECK} $(SRC_INCLUDE)/* ${TEST_DIR}/*
-
-docs: ${SRC_INCLUDE}
-	doxygen doxyfile
+compile: $(PROGRAM_GAME)
+	$(PROGRAM_GAME)
+	
