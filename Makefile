@@ -9,22 +9,21 @@ LINKFLAGS = -lgtest
 
 SRC_DIR = src
 
-
 TEST_DIR = test
-TEST_OUTPUT_FILE = testfiles/gamedata.dat
 
 SRC_INCLUDE = include
-INCLUDE = -I $(SRC_INCLUDE)
+INCLUDE = -I ${SRC_INCLUDE}
 
-GCOV = gcov
-LCOV = lcov
-COVERAGE_RESULTS = results.coverage
-COVERAGE_DIR = coverage
+STATIC_ANALYSIS = cppcheck
 
-#Need to add more commands
+STYLE_CHECK = cpplint.py
+
+PROGRAM_TEST = gameTest
+
 .PHONY: all
-all: tests
+all: $(PROGRAM_TEST) memcheck docs static style
 
+# default rule for compiling .cc to .o
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
