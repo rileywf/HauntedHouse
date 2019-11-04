@@ -18,7 +18,18 @@ STATIC_ANALYSIS = cppcheck
 
 STYLE_CHECK = cpplint.py
 
+<<<<<<< HEAD
 PROGRAM_TEST = gameTest
+=======
+STATIC_ANALYSIS = cppcheck
+
+STYLE_CHECK = cpplint.py
+
+GCOV = gcov
+LCOV = lcov
+COVERAGE_RESULTS = results.coverage
+COVERAGE_DIR = coverage
+>>>>>>> savegame
 
 .PHONY: all
 all: $(PROGRAM_TEST) memcheck docs static style
@@ -36,10 +47,14 @@ $(PROGRAM_TEST): $(TEST_DIR) $(SRC_DIR)
 	$(CXX) $(CXXFLAGS) -o $(PROGRAM_TEST) $(INCLUDE) \
 	$(TEST_DIR)/*.cpp $(SRC_DIR)/*.cpp $(LINKFLAGS)
 
-$(PROGRAM_GAME): $(GAME_SRC_DIR) $(SRC_DIR)
-	$(CXX) $(CXXFLAGS) -o $(PROGRAM_GAME) $(INCLUDE) \
-	$(GAME_SRC_DIR)/*.cpp $(SRC_DIR)/*.cpp
+memcheck: $(PROGRAM_TEST)
+	valgrind --tool=memcheck --leak-check=yes $(PROGRAM_TEST)
 
-compile: $(PROGRAM_GAME)
-	$(PROGRAM_GAME)
-	
+static: ${SRC_DIR} ${TEST_DIR}
+		${STATIC_ANALYSIS} --verbose --enable=all ${TEST_DIR} ${SRC_INCLUDE} --suppress=missingInclude
+
+style: ${TEST_DIR} ${SRC_INCLUDE}
+		${STYLE_CHECK} $(SRC_INCLUDE)/* ${TEST_DIR}/*
+
+docs:	${SRC_INCLUDE}
+				doxygen doxyfile
