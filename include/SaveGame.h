@@ -6,14 +6,17 @@
 #ifndef INCLUDE_SAVEGAME_H_
 #define INCLUDE_SAVEGAME_H_
 
-#include <ftsream>
+#include <fstream>
+#include <iostream>
 #include <string>
 
 class SaveGame {
  public:
-  Character getCharacterData();
+  SaveGame() {}
+  virtual ~SaveGame() {}
+  void Save(std::ostream& os);
  protected:
-  string fileName;
+  std::string fileName;
 };
 
 #endif  // INCLUDE_SAVEGAME_H_

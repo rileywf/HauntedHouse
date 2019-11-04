@@ -5,12 +5,19 @@
 
 #include <fstream>
 #include <string>
+#include "SaveGame.h"
 #include "Exceptions.h"
 #include "gtest/gtest.h"
 /**
 * GameFileOpens: Tests that the main game file will open.
 */
 TEST(SaveGame, GameFileOpens) {
+  SaveGame save;
+  std::ofstream oFile;
+
+  EXPECT_THROW(oFile.open(".\test\\testfiles\\test.dat"), file_open_error);
+
+  oFile.close();
 }
 
 /**
