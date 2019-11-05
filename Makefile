@@ -1,24 +1,20 @@
 PROJECT_DIR = Mizar
-PROGRAM_TEST = test
+PROGRAM_TEST = testgame
 PROGRAM_GAME = game
 
 CXX = g++
-CCFLAGS = -std=c++0x -g -fprofile-arcs -ftest-coverage
+CCFLAGS = -std=c++11 -g -fprofile-arcs -ftest-coverage
 
 LINKFLAGS = -lgtest
 
 SRC_DIR = src
 
 TEST_DIR = test
+TEST_OUTPUT_FILE = testfiles/gamedata.dat
 
 SRC_INCLUDE = include
-INCLUDE = -I ${SRC_INCLUDE}
+INCLUDE = -I $(SRC_INCLUDE)
 
-STATIC_ANALYSIS = cppcheck
-
-STYLE_CHECK = cpplint.py
-
-PROGRAM_TEST = gameTest
 STATIC_ANALYSIS = cppcheck
 
 STYLE_CHECK = cpplint.py
@@ -28,10 +24,10 @@ LCOV = lcov
 COVERAGE_RESULTS = results.coverage
 COVERAGE_DIR = coverage
 
+#Need to add more commands
 .PHONY: all
-all: $(PROGRAM_TEST) test memcheck docs static style
+all: $(PROGRAM_TEST) memcheck docs static style coverage
 
-# default rule for compiling .cc to .o
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
@@ -43,9 +39,6 @@ clean:
 $(PROGRAM_TEST): $(TEST_DIR) $(SRC_DIR)
 	$(CXX) $(CXXFLAGS) -o $(PROGRAM_TEST) $(INCLUDE) \
 	$(TEST_DIR)/*.cpp $(SRC_DIR)/*.cpp $(LINKFLAGS)
-
-test: $(PROGRAM_TEST)
-		$(PROGRAM_TEST)
 
 memcheck: $(PROGRAM_TEST)
 	valgrind --tool=memcheck --leak-check=yes $(PROGRAM_TEST)
