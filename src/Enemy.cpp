@@ -3,8 +3,7 @@
 #include <iostream>
 #include <string>
 
-std::string Enemy::getDialogue(std::ifstream& file)
-{
+std::string Enemy::getDialogue(std::ifstream& file) {
   std::string output;
   std::getline(file, output);
   return output;

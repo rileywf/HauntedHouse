@@ -3,18 +3,18 @@
  * Copyright 2019 Austin Kelly <austin.kelly@uleth.ca>
  */
 
-#ifndef ENEMY_H
-#define ENEMY_H
+#ifndef INCLUDE_ENEMY_H_
+#define INCLUDE_ENEMY_H_
 
 #include "Character.h"
 #include <fstream>
+#include <string>
 
 class Enemy : public Character {
-public:
+ public:
   explicit Enemy(std::string d = "Terrible Trickster") : Character(d) {}
   std::string getDialogue(std::ifstream&);
-
 };
 
-#endif //ENEMY_H
+#endif  // INCLUDE_ENEMY_H_
 
