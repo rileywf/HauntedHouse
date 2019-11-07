@@ -24,8 +24,29 @@ TEST(TestEnemy, ExpandedDialogueTest) {
   enemy_speech["Ghostly Car"] = 3;
   enemy_speech["Bothersome Polteageist"] = 4;
   std::ifstream speech;
-  Enemy a;
-  Enemy b("Werewolf");
-  Enemy c("Null");
-  Enemy d("Bothersome Polteageist");
-}
+  int check = enemy_speech.find("Werewolf")->second;
+  switch (check) {
+    case 1 :
+      speech.open("dialogue/enemy1.txt");
+      break;
+    case 2 :
+      speech.open("dialogue/enemy2.txt");
+      break;
+    case 3 :
+      speech.open("dialogue/enemy3.txt");
+      break;
+    case 4 :
+      speech.open("dialogue/enemy4.txt");
+      break;
+    default :
+      speech.open("dialogue/test.txt");
+
+    speech.close();
+  }
+
+  }
+  //Enemy a;
+  //Enemy b("Werewolf", 1);
+  //Enemy c("Null");
+  //Enemy d("Bothersome Polteageist", 4);
+
