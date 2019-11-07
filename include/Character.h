@@ -7,6 +7,7 @@
 #define INCLUDE_CHARACTER_H_
 
 #include <string>
+#include "Location.h"
 
 class Character {
  public:
