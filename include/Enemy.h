@@ -7,8 +7,12 @@
 #define ENEMY_H
 
 #include "Character.h"
+#include <fstream>
 
 class Enemy : public Character {
+public:
+  explicit Enemy(std::string d = "Terrible Trickster") : Character(d) {}
+  std::string getDialogue(std::ifstream&);
 
 };
 
