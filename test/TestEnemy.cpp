@@ -18,7 +18,7 @@ TEST(TestEnemy, DialogueTest) {
 
 TEST(TestEnemy, ExpandedDialogueTest) {
   std::map<std::string, int> enemy_speech;
-  enemy_speech["Default"] = 0;
+  enemy_speech["Terrible Trickster"] = 0;
   enemy_speech["Absolutely Nothing"] = 1;
   enemy_speech["Werewolf"] = 2;
   enemy_speech["Ghostly Car"] = 3;
@@ -41,6 +41,7 @@ TEST(TestEnemy, ExpandedDialogueTest) {
     default :
       speech.open("dialogue/test.txt");
 
+    EXPECT_EQ("It's eyes seem to glow in the dark", )
     speech.close();
   }
 
