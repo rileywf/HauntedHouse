@@ -28,5 +28,4 @@ TEST(TestEnemy, ExpandedDialogueTest) {
   Enemy b("Werewolf");
   Enemy c("Null");
   Enemy d("Bothersome Polteageist");
-
 }
