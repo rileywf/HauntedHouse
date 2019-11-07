@@ -9,7 +9,6 @@
 
 void SaveGame::Save(std::ostream& os) {
   if(os) {
-    os << ;
   } else {
     throw file_open_error("File failed to open");
   }
