@@ -13,7 +13,8 @@
 class Enemy : public Character {
  public:
   explicit Enemy(std::string d = "Terrible Trickster") : Character(d) {}
-  std::string getDialogue(std::ifstream&);
+   std::string getDialogue(std::ifstream&);
+   //std::string getDialogue(std::map);
 };
 
 #endif  // INCLUDE_ENEMY_H_

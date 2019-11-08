@@ -8,3 +8,7 @@ std::string Enemy::getDialogue(std::ifstream& file) {
   std::getline(file, output);
   return output;
 }
+
+/*
+  std::string Enemy::getDialogue(std::map<std::string, int>) {
+  
