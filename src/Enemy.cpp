@@ -8,7 +8,3 @@ std::string Enemy::getDialogue(std::ifstream& file) {
   std::getline(file, output);
   return output;
 }
-
-int Enemy::getID() const {
-  return id;
-}

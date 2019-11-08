@@ -3,7 +3,8 @@
 * Copyright 2019 Riley Weasel Fat <riley.weaselfat@uleth.ca>
 */
 
-
+#ifndef INCLUDE_LOCATION_H_
+#define INCLUDE_LOCATION_H_
 
 class Location {
  public:
@@ -18,3 +19,5 @@ class Location {
  private:
   location room;
 };
+
+#endif  // INCLUDE_LOCATION_H_

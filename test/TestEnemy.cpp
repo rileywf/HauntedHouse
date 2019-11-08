@@ -6,6 +6,7 @@
 #include <iostream>
 #include <fstream>
 #include <map>
+#include <string>
 #include "gtest/gtest.h"
 
 TEST(TestEnemy, DialogueTest) {
@@ -24,6 +25,7 @@ TEST(TestEnemy, ExpandedDialogueTest) {
   enemy_speech["Ghostly Car"] = 3;
   enemy_speech["Bothersome Polteageist"] = 4;
   std::ifstream speech;
+  Enemy a("Werewolf");
   int check = enemy_speech.find("Werewolf")->second;
   switch (check) {
     case 1 :
@@ -41,13 +43,7 @@ TEST(TestEnemy, ExpandedDialogueTest) {
     default :
       speech.open("dialogue/test.txt");
 
-    EXPECT_EQ("It's eyes seem to glow in the dark", )
+      EXPECT_EQ("It's eyes seem to glow in the dark", a.getDialogue(speech));
     speech.close();
   }
-
   }
-  //Enemy a;
-  //Enemy b("Werewolf", 1);
-  //Enemy c("Null");
-  //Enemy d("Bothersome Polteageist", 4);
-
