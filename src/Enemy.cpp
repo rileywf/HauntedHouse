@@ -3,12 +3,27 @@
 #include <iostream>
 #include <string>
 
-std::string Enemy::getDialogue(std::ifstream& file) {
+std::string Enemy::getDialogue(std::map<std::string, int> m, std::string name) {
+  std::ifstream speech;
   std::string output;
-  std::getline(file, output);
+  int check = m.find(name)->second;
+  switch (check) {
+  case 1 :
+    speech.open("dialogue/enemy1.txt");
+    break;
+  case 2 :
+    speech.open("dialogue/enemy2.txt");
+    break;
+  case 3 :
+    speech.open("dialogue/enemy3.txt");
+    break;
+  case 4 :
+    speech.open("dialogue/enemy4.txt");
+    break;
+  default :
+    speech.open("dialogue/test.txt");
+  }
+  std::getline(speech, output);
+  speech.close();
   return output;
 }
-
-/*
-  std::string Enemy::getDialogue(std::map<std::string, int>) {
-  
