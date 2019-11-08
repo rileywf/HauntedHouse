@@ -21,9 +21,9 @@ class Character {
   std::string name;
 
  protected:
-  unsigned int hp = 100;
-  unsigned int atk = 5;
-  unsigned int def = 5;
+  int hp = 100;
+  int atk = 5;
+  int def = 5;
 };
 
 #endif  // INCLUDE_CHARACTER_H_
