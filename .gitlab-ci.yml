@@ -2,9 +2,6 @@ build:
   stage: build
   script:
     - make test
-  artifacts:
-    path:
-      - test
 
 test:
   stage: test
