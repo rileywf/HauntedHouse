@@ -9,22 +9,25 @@
 #include "gtest/gtest.h"
 
 TEST(TestNPC, nameTest) {
-NPC a;
-EXPECT_EQ("Amy", a.name);
-NPC b("Alberto", 5);
-EXPECT_NE("Fred", b.name);
+  NPC a;
+  EXPECT_EQ("Amy", a.name);
+  NPC b("Alberto", 5);
+  EXPECT_NE("Fred", b.name);
 }
 
-TEST(TestNPC, DISABLED_dialogueTest) {
-NPC a("George", 1024);
-NPC b("Fred", 1);
-std::map<std::string, int> npcSpeech;
-npcSpeech["Nobody"] = 0;
-npcSpeech["Warren"] = 1;
-npcSpeech["Fred"] = 2;
-npcSpeech["George"] = 3;
-EXPECT_EQ("I have nothing to say", a.getDialogue(npcSpeech, a.name));
-EXPECT_EQ("Leave this place!", a.getDialogue(npcSpeech, b.name));
+TEST(TestNPC, dialogueTest) {
+  NPC a("Alfred", 1024);
+  NPC b("Fred", 1);
+  NPC c("Warren");
+  NPC d("George", 25);
+  NPC e();
+  std::map<std::string, int> npcSpeech;
+  npcSpeech["Warren"] = 1;
+  npcSpeech["Fred"] = 2;
+  npcSpeech["George"] = 3;
+  npcSpeech["Ginny"] = 4;
+  EXPECT_EQ("I have nothing to say", a.getDialogue(npcSpeech, a.name));
+  EXPECT_EQ("Leave this place!", b.getDialogue(npcSpeech, b.name));
 }
 
 TEST(TestNPC, itemTest) {
@@ -33,6 +36,8 @@ TEST(TestNPC, itemTest) {
   EXPECT_NO_THROW(a.setItem(4));
   EXPECT_EQ(4, a.getItem());
   EXPECT_THROW(a.setItem(-12345), illegal_item_id_error);
+  EXPECT_THROW(a.setItem(654321), illegal_item_id_error);
+  EXPECT_NO_THROW(a.setItem(0));
 }
 
 TEST(TestNPC, descriptionTest) {
