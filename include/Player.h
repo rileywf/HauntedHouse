@@ -8,6 +8,7 @@
 #define INCLUDE_PLAYER_H_
 
 #include "Character.h"
+#include <string>
 #include "Location.h"
 
 class Player : public Character {
@@ -15,7 +16,6 @@ class Player : public Character {
   explicit Player(std::string d = "Velma") : Character(d) {}
 
  private:
-  location r = LOBBY;
 };
 
 #endif  // INCLUDE_PLAYER_H_

@@ -25,7 +25,6 @@ TEST(SaveGame, GameSave) {
   SaveGame save;
   Character c;
   std::ifstream inFile("./saves/playersave");
-
 }
 
 /**
