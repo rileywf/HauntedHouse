@@ -1,6 +1,6 @@
 #include "NPC.h"
 
-void NPC::getDialogue(std::map<std::string, int> m, std::string name) {
+std::string NPC::getDialogue(std::map<std::string, int> m, std::string name) {
 
 }
 

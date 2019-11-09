@@ -5,6 +5,7 @@
 #include "NPC.h"
 #include <string>
 #include <map>
+#include "Exceptions.h"
 #include "gtest/gtest.h"
 
 TEST(TestNPC, nameTest) {
@@ -24,4 +25,12 @@ npcSpeech["Fred"] = 2;
 npcSpeech["George"] = 3;
 EXPECT_EQ("I have nothing to say", a.getDialogue(npcSpeech, a.name));
 EXPECT_EQ("Leave this place!", a.getDialogue(npcSpeech, b.name));
+}
+
+TEST(TestNPC, itemTest) {
+  NPC a("Sebastion", 0);
+  EXPECT_EQ(0, a.getItem());
+  EXPECT_NO_THROW(a.setItem(4));
+  EXPECT_EQ(4, a.getItem());
+  EXPECT_THROW(a.setItem(-12345), illegal_item_id_error);
 }
