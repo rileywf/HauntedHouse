@@ -34,3 +34,11 @@ TEST(TestNPC, itemTest) {
   EXPECT_EQ(4, a.getItem());
   EXPECT_THROW(a.setItem(-12345), illegal_item_id_error);
 }
+
+TEST(TestNPC, descriptionTest) {
+  NPC a("Mary Ann");
+  EXPECT_EQ("There's nothing", a.getDescription());
+  std::string test = "The young women with pigtails has a solemn expression";
+  a.setDescription(test);
+  EXPECT_EQ(test, a.getDescription());
+}
