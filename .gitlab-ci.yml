@@ -1,10 +1,7 @@
 build:
   stage: build
   script:
-    - make test
-  artifacts:
-    path:
-      - test
+    - make testgame
 
 test:
   stage: test
