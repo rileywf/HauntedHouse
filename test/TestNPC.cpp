@@ -20,7 +20,7 @@ TEST(TestNPC, dialogueTest) {
   NPC b("Fred", 1);
   NPC c("Warren");
   NPC d("George", 25);
-  NPC e();
+  NPC e("Ginny", -123);
   std::map<std::string, int> npcSpeech;
   npcSpeech["Warren"] = 1;
   npcSpeech["Fred"] = 2;
@@ -28,6 +28,9 @@ TEST(TestNPC, dialogueTest) {
   npcSpeech["Ginny"] = 4;
   EXPECT_EQ("I have nothing to say", a.getDialogue(npcSpeech, a.name));
   EXPECT_EQ("Leave this place!", b.getDialogue(npcSpeech, b.name));
+  EXPECT_EQ("Hello World!", c.getDialogue(npcSpeech, c.name));
+  EXPECT_EQ("Are you a wizard or not?", d.getDialogue(npcSpeech, d.name));
+  EXPECT_EQ("All's fair in love and war", e.getDialogue(npcSpeech, e.name));
 }
 
 TEST(TestNPC, itemTest) {
