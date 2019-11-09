@@ -1,12 +1,12 @@
 build:
   stage: build
   script:
-    - make test
+    - make testgame
 
 test:
   stage: test
   script:
-    - testgame
+    - test
 
 pages:
   stage: deploy
