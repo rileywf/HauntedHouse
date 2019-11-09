@@ -16,6 +16,6 @@ void NPC::setDescription(std::string look) {
 
 }
 
-string NPC::getDescription() {
+std::string NPC::getDescription() {
 
 }

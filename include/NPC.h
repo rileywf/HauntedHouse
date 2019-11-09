@@ -14,7 +14,7 @@ class NPC {
  public:
   explicit NPC(std::string n = "Amy", int i = 0) : name{n}, item{i} {}
   std::string name;
-  void getDialogue(std::map<std::string, int>, std::string);
+  std::string getDialogue(std::map<std::string, int>, std::string);
   void setItem(int);
   int getItem() const;
   void setDescription(std::string);

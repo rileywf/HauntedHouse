@@ -2,6 +2,7 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include <map>
 
 std::string Enemy::getDialogue(std::map<std::string, int> m, std::string name) {
   std::ifstream speech;
