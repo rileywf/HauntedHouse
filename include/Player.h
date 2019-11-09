@@ -8,12 +8,14 @@
 #define INCLUDE_PLAYER_H_
 
 #include "Character.h"
-#include <string>
-#include <map>
+#include "Location.h"
 
 class Player : public Character {
  public:
-  explicit Player(std::string d = "Jason") : Character(d) {}
+  explicit Player(std::string d = "Velma") : Character(d) {}
+
+ private:
+  location r = LOBBY;
 };
 
 #endif  // INCLUDE_PLAYER_H_
