@@ -9,12 +9,14 @@
 #include <fstream>
 #include <iostream>
 #include <string>
+#include "Character.h"
 
-class SaveGame {
+
+class SaveGame : public Character {
  public:
   SaveGame() {}
   virtual ~SaveGame() {}
-  void Save(std::ostream& os);
+  void Save(std::ifstream& os);
  protected:
   std::string fileName;
 };
