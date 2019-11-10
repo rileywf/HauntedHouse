@@ -6,5 +6,5 @@
 #include "gtest/gtest.h"
 
 TEST(TestPlayer, locationTest) {
-  Player a("Guybrush Twerpwood");
+
 }

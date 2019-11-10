@@ -15,7 +15,6 @@ class Player : public Character {
  public:
   explicit Player(std::string d = "Velma") : Character(d) {}
  private:
-  Location room;
 };
 
 #endif  // INCLUDE_PLAYER_H_
