@@ -12,11 +12,12 @@
 #include "Character.h"
 
 
-class SaveGame : public Character {
+class SaveGame{
  public:
   SaveGame() {}
-  virtual ~SaveGame() {}
+  ~SaveGame() {}
   void Save(std::ifstream& os);
+
  protected:
   std::string fileName;
 };
