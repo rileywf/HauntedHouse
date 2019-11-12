@@ -6,18 +6,16 @@
 #ifndef INCLUDE_LOCATION_H_
 #define INCLUDE_LOCATION_H_
 
+#include "Room.h"
+
 class Location {
  public:
   Location();
   virtual ~Location();
-  enum location {LOBBY, ROOM2, ROOM3, ROOM4, ROOM5,
-                 ROOM6, ROOM7, ROOM8, ROOM9, ROOM10,
-                 ROOM11, ROOM12, ROOM13, ROOM14, ROOM15
-                };
-  virtual void setLocation(location r) = 0;
-  virtual location getLocation();
+  virtual void setLocation() = 0;
+  Room getLocation();
  private:
-  location room;
+
 };
 
 #endif  // INCLUDE_LOCATION_H_
