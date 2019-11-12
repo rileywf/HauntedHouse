@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <map>
+#include "Player.h"
 
 std::string Enemy::getDialogue(std::map<std::string, int> m, std::string name) {
   std::ifstream speech;
@@ -27,4 +28,10 @@ std::string Enemy::getDialogue(std::map<std::string, int> m, std::string name) {
   std::getline(speech, output);
   speech.close();
   return output;
+}
+
+int Enemy::attackPlayer(Player hero) {
+  int currentHP = hero.getHP();
+  int newHP = currentHP - (atk - hero.getDef());
+  return newHP;
 }

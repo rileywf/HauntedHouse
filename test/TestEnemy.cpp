@@ -5,6 +5,7 @@
 #include "Enemy.h"
 #include <map>
 #include <string>
+#include "Player.h"
 #include "gtest/gtest.h"
 
 
@@ -32,4 +33,13 @@ TEST(TestEnemy, ExpandedDialogueTest) {
   Enemy a(e);
   EXPECT_EQ("It's eyes seem to glow in the dark",
             a.getDialogue(enemySpeech, e));
+}
+
+TEST(TestEnemy, AttackPlayerTest) {
+  Player a("Weatherby");
+  Enemy monster;
+  a.setDef(1);
+  int changeHP = monster.attackPlayer(a);
+  a.setHP(changeHP);
+  EXPECT_EQ(21, a.getHP());
 }

@@ -21,7 +21,7 @@ class Character {
   std::string name;
 
  protected:
-  int hp = 100;
+  int hp = 25;
   int atk = 5;
   int def = 5;
 };
