@@ -6,7 +6,8 @@
 #include "gtest/gtest.h"
 #include "Room.h"
 
-TEST(TestRoom, RoomGetsDescription) {
-  Room r("12", 0 , 0, 0);
+TEST(TestRoom, returnsRoomName) {
+  Room r("Lobby", 0 , 0, 0);
+  EXPECT_EQ("Lobby", r.getName());
 }
 

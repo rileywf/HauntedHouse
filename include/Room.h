@@ -21,15 +21,15 @@ public:
   ~Room() {};
   void setName(std::string name);
   void setLock(bool hasLock);
-  void setItem(bool hasItem);
+  //void setItem(bool hasItem);
 
   std::string getName();
   bool getLock();
   bool getItem();
+  bool getNPC();
 
-  bool containsEnemy(bool hasEnemy);
-  bool containsNPC(bool hasNPC);
-  void roomExit(std::string direction, room *rms);
+  void containsEnemy(bool hasEnemy);
+  void containsNPC(bool hasNPC);
 
 private:
   bool hasLock;

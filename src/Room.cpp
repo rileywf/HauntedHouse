@@ -21,14 +21,23 @@ void Room::setLock(bool hasLock) {
   this->hasLock = hasLock;
 }
 
-bool Room::containsEnemy(bool hasEnemy) {
+void Room::containsEnemy(bool hasEnemy) {
   this->hasEnemy = hasEnemy;
 }
 
-bool Room::containsNPC(bool hasNPC) {
+void Room::containsNPC(bool hasNPC) {
   this->hasNPC = hasNPC;
 }
 
-void Room::roomExit(std::string direction, room *rms) {
 
+std::string Room::getName() {
+  return this->roomName;
+}
+
+bool Room::getLock() {
+  return this->hasLock;
+}
+
+bool Room::getNPC() {
+  return this->hasNPC;
 }
