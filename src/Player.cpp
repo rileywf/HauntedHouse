@@ -18,3 +18,9 @@ bool Player::getItem(std::string item) {
 void Player::removeItem(std::string item) {
   inventory.erase(std::remove(begin(inventory), end(inventory), item));
 }
+
+int Player::attackEnemy(Character monster) {
+  int currentHP = monster.getHP();
+  int newHP = currentHP - (atk - monster.getDef());
+  return newHP;
+}

@@ -10,7 +10,6 @@
 #include "Character.h"
 #include <string>
 #include <vector>
-#include "Location.h"
 
 class Player : public Character {
  public:
@@ -18,6 +17,7 @@ class Player : public Character {
   void addItem(std::string);
   bool getItem(std::string);
   void removeItem(std::string);
+  int attackEnemy(Character);
 
  private:
   std::vector<std::string> inventory;

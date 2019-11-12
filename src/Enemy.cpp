@@ -30,7 +30,7 @@ std::string Enemy::getDialogue(std::map<std::string, int> m, std::string name) {
   return output;
 }
 
-int Enemy::attackPlayer(Player hero) {
+int Enemy::attackPlayer(Character hero) {
   int currentHP = hero.getHP();
   int newHP = currentHP - (atk - hero.getDef());
   return newHP;
