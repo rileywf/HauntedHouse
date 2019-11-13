@@ -7,6 +7,7 @@
 #include "Room.h"
 #include "algorithm"
 
+
 Room::Room() {
   for(int i=0; i<4; i++) {
     exit.push_back(NOEXIT);
@@ -23,6 +24,11 @@ Room::Room(std::string roomName, std::string roomDescrip) {
 
 std::vector<DIRECTION> Room::getDirections() {
   return exit;
+}
+void Room::setRoomItems(std::vector<InteractableItem*> itm) {
+  for(int i=0; i<item.size();i++) {
+    //this->item.push_back(itm);
+  }
 }
 
 void Room::setName(std::string name) {
@@ -43,7 +49,7 @@ std::string Room::getDescription() {
 
 void Room::RoomConnect(std::vector<DIRECTION>exit) {
   for(DIRECTION type : exit) {
-    Room::exit.push_back(type);
+    this->exit.push_back(type);
   }
 }
 

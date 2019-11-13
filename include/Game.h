@@ -6,7 +6,7 @@
 #include "Room.h"
 
 class Game {
-public:
+ public:
   Game();
   Game(bool gameRun, bool combatState, bool playerTurn);
   void combatStart();
@@ -15,7 +15,7 @@ public:
 
   Player* getPlayer();
 
-private:
+ private:
   bool combatState;
   bool gameRun;
   bool playerTurn;

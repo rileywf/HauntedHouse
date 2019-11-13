@@ -4,7 +4,7 @@ PROGRAM_GAME = game
 
 CXX = g++
 CXXFLAGS = -std=c++11
-CCFLAGS = -std=c++11 -g -fprofile-arvs -ftest-coverage
+CCFLAGS = -std=c++11 -g -fprofile-arcs -ftest-coverage
 
 LINKFLAGS = -lgtest
 
@@ -30,15 +30,15 @@ COVERAGE_DIR = coverage
 all: $(PROGRAM_TEST) memcheck docs static style coverage
 
 %.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+	$(CXX) $(CCFLAGS) -c $< -o $@
 
 .PHONY: clean
 clean:
 	rm -rf *~ $(SRC)/*.o $(TEST_DIR)/$(TEST_OUTPUT_FILE) \
-	*.gcov *.gcda *.gcno *.orig *.bak
+	*.gcov *.gcda *.gcno *.orig *.bak testgame $(COVERAGE_DIR) results.coverage bin obj
 
 $(PROGRAM_TEST): $(TEST_DIR) $(SRC_DIR)
-	$(CXX) $(CXXFLAGS) -o $(PROGRAM_TEST) $(INCLUDE) \
+	$(CXX) $(CCFLAGS) -o $(PROGRAM_TEST) $(INCLUDE) \
 	$(TEST_DIR)/*.cpp $(SRC_DIR)/*.cpp $(LINKFLAGS)
 
 memcheck: $(PROGRAM_TEST)
@@ -61,5 +61,6 @@ static: ${SRC_DIR} ${TEST_DIR}
 style: ${TEST_DIR} ${SRC_INCLUDE}
 		${STYLE_CHECK} $(SRC_INCLUDE)/* ${TEST_DIR}/*
 
-docs:	${SRC_INCLUDE}
-				doxygen doxyfile
+docs: ${SRC_INCLUDE}
+	doxygen doxyfile
+

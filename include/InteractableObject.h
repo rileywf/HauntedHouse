@@ -1,4 +1,3 @@
-
 #ifndef INCLUDE_INTERACTABLEOBJECT_H_
 #define INCLUDE_INTERACTABLEOBJECT_H_
 
@@ -6,7 +5,7 @@
 
 
 class InteractableObject {
-public:
+ public:
   InteractableObject();
   InteractableObject(int, std::string, std::string);
   ~InteractableObject();
@@ -19,7 +18,7 @@ public:
   void setInteractableObjectName(std::string);
   void setInteractableObjDescription(std::string);
   void use();
-private:
+ private:
   int id;
   std::string name;
   std::string description;

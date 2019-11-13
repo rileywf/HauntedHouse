@@ -11,16 +11,16 @@
 #include "ostream"
 #include "Delagates.h"
 #include "Location.h"
-#include "Item.h"
+#include "InteractableItem.h"
 
-class Room {
-public:
+class Room{
+ public:
   Room();
   Room(std::string roomName, std::string roomDescrip);
 
   ~Room();
   std::vector<DIRECTION> getDirections();
-
+  void setRoomItems(std::vector<InteractableItem*>);
   void setName(std::string roomName);
   void setDescription(std::string roomDescrip);
 
@@ -28,13 +28,13 @@ public:
   std::string getDescription();
 
   void RoomConnect(std::vector<DIRECTION>);
-  void setItem(Item *itm);
   friend std::ostream& operator<<(std::ostream  &os, Room *rms);
-private:
+ private:
   std::vector<DIRECTION> exit;
   std::string room_name;
   std::string room_description;
 
-  Item *itm;
+  std::vector<InteractableItem*> item;
+
 };
 #endif
