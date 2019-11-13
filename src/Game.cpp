@@ -7,5 +7,10 @@
 
 class Game {
 public:
-  Game() {};
+  Game();
+
+  void Combat();
+  void movePlayer();
+private:
+
 };
