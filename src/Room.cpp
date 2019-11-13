@@ -5,39 +5,51 @@
 */
 
 #include "Room.h"
+#include "algorithm"
 
-Room::Room(std::string name, bool hasEnemy, bool hasLock, bool hasNPC) {
-  setName(name);
-  setLock(hasLock);
-  containsEnemy(hasEnemy);
-  containsNPC(hasNPC);
+Room::Room() {
+  for(int i=0; i<4; i++) {
+    exit.push_back(NOEXIT);
+  }
+}
+
+Room::Room(std::string roomName, std::string roomDescrip) {
+  room_name = roomName;
+  room_description = roomDescrip;
+  for(int i=0;i<4; i++) {
+      exit.push_back(NOEXIT);
+  }
+}
+
+std::vector<DIRECTION> Room::getDirections() {
+  return exit;
 }
 
 void Room::setName(std::string name) {
-  this->roomName = name;
+  room_name = name;
 }
 
-void Room::setLock(bool hasLock) {
-  this->hasLock = hasLock;
+void Room::setDescription(std::string roomDescrip) {
+  room_description = roomDescrip;
 }
-
-void Room::containsEnemy(bool hasEnemy) {
-  this->hasEnemy = hasEnemy;
-}
-
-void Room::containsNPC(bool hasNPC) {
-  this->hasNPC = hasNPC;
-}
-
 
 std::string Room::getName() {
-  return this->roomName;
+  return room_name;
 }
 
-bool Room::getLock() {
-  return this->hasLock;
+std::string Room::getDescription() {
+  return room_description;
 }
 
-bool Room::getNPC() {
-  return this->hasNPC;
+void Room::RoomConnect(std::vector<DIRECTION>exit) {
+  for(DIRECTION type : exit) {
+    Room::exit.push_back(type);
+  }
 }
+
+std::ostream& operator<<(std::ostream &os, Room *rms) {
+  os << rms->getName() << std::endl;
+  os << rms->getDescription() << std::endl;
+  return os;
+}
+
