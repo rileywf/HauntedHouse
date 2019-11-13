@@ -6,6 +6,21 @@
 #include "Game.h"
 
 Game::Game() {
-
+  gameRun = true;
   combatState = false;
+  playerTurn = true;
+
+  theMap = new Room();
+  thePlayer = new Player(theMap);
+}
+
+void Game::combatStart() {
+  combatState = true;
+}
+void Game::movePlayer() {
+
+}
+
+Player* Game::getPlayer() {
+  return thePlayer;
 }

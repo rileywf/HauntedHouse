@@ -7,43 +7,30 @@
 #define INCLUDE_ROOM_H_
 
 #include <string>
+#include <vector>
+#include "ostream"
 #include "Delagates.h"
 #include "Location.h"
 
-struct room {
-  std::string roomDescription;
-  int exits_in_room[4];
-};
-
-class Room{
+class Room {
 public:
-  Room() {};
-  Room(std::string name, bool hasEnemy, bool isLocked, bool hasNPC);
+  Room();
+  Room(std::string roomName, std::string roomDescrip);
 
-  ~Room() {};
+  ~Room();
+  std::vector<DIRECTION> getDirections();
 
-  void setName(std::string name);
-  void setLock(bool isLocked);
-  //void setItem(bool hasItem);
+  void setName(std::string roomName);
+  void setDescription(std::string roomDescrip);
 
   std::string getName();
-  bool getLock();
-  bool getItem();
-  bool getNPC();
+  std::string getDescription();
 
-  void containsEnemy(bool hasEnemy);
-  void containsNPC(bool hasNPC);
-
-  void setLocation();
-  void getLocation();
-
+  void RoomConnect(std::vector<DIRECTION>);
+  friend std::ostream& operator<<(std::ostream  &os, Room *rms);
 private:
-  bool isLocked;
-  bool hasEnemy;
-  bool hasNPC;
-  std::string roomName;
-  // need to include items
-  //  bool hasItem;
-  //  Item item;?
+  std::vector<DIRECTION> exit;
+  std::string room_name;
+  std::string room_description;
 };
 #endif

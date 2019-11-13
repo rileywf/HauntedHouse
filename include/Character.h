@@ -20,6 +20,8 @@ class Character {
   int getDef() const;
   std::string name;
 
+  std::string getName();
+
  protected:
   int hp = 100;
   int atk = 5;
