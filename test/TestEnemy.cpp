@@ -18,7 +18,7 @@ TEST(TestEnemy, DialogueTest) {
   enemySpeech["Bothersome Polteageist"] = 4;
   Enemy a;
   std::string b = "Norbert";
-  EXPECT_EQ("THIS IS TEST TEXT", a.getDialogue(enemySpeech, b));
+  EXPECT_EQ("THIS IS TEST TEXT", a.getDialogue(enemySpeech));
 }
 
 
@@ -31,8 +31,15 @@ TEST(TestEnemy, ExpandedDialogueTest) {
   enemySpeech["Bothersome Polteageist"] = 4;
   std::string e = "Werewolf";
   Enemy a(e);
+  Enemy b("Absolutely Nothing");
+  Enemy c("Ghostly Car");
+  Enemy d("Bothersome Polteageist");
   EXPECT_EQ("It's eyes seem to glow in the dark",
-            a.getDialogue(enemySpeech, e));
+            a.getDialogue(enemySpeech));
+  EXPECT_NE("THIS IS TEST TEXT", b.getDialogue(enemySpeech));
+  EXPECT_EQ("What are you even looking at?", b.getDialogue(enemySpeech));
+  EXPECT_EQ("Black exhaust fumes are dancing in the air", c.getDialogue(enemySpeech));
+  EXPECT_EQ("The aroma of tea fills the air", d.getDialogue(enemySpeech));
 }
 
 TEST(TestEnemy, AttackPlayerTest) {

@@ -5,7 +5,7 @@
 #include <map>
 #include "Player.h"
 
-std::string Enemy::getDialogue(std::map<std::string, int> m, std::string name) {
+std::string Enemy::getDialogue(std::map<std::string, int> m) {
   std::ifstream speech;
   std::string output;
   int check = m.find(name)->second;
