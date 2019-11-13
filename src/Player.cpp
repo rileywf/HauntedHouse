@@ -16,5 +16,6 @@ bool Player::getItem(std::string item) {
 }
 
 void Player::removeItem(std::string item) {
-  inventory.erase(std::remove(begin(inventory), end(inventory), item));
+  //inventory.erase(std::remove(begin(inventory), end(inventory)), item);
+  inventory.erase(remove(inventory.begin(), inventory.end(), item));
 }

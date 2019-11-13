@@ -15,7 +15,7 @@ struct room {
   int exits_in_room[4];
 };
 
-class Room : public Location {
+class Room{
 public:
   Room() {};
   Room(std::string name, bool hasEnemy, bool isLocked, bool hasNPC);
