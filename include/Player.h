@@ -14,13 +14,15 @@
 
 class Player : public Character {
  public:
+  Player() {}
   explicit Player(std::string d = "Velma") : Character(d) {}
-  Player(Room *theRoom);
+  explicit Player(Room *theRoom);
   void addItem(std::string);
   bool getItem(std::string);
   void removeItem(std::string);
   Room getRoomLocation();
   std::string getName();
+  int attackEnemy(Character);
  private:
   std::vector<std::string> inventory;
   Room *theRoom;

@@ -3,6 +3,10 @@
 #include <string>
 #include <algorithm>
 
+Player::Player(Room *room) {
+  *theRoom = *room;
+}
+
 void Player::addItem(std::string item) {
   inventory.push_back(item);
 }
