@@ -11,6 +11,7 @@
 #include "ostream"
 #include "Delagates.h"
 #include "Location.h"
+#include "Item.h"
 
 class Room {
 public:
@@ -27,10 +28,13 @@ public:
   std::string getDescription();
 
   void RoomConnect(std::vector<DIRECTION>);
+  void setItem(Item *itm);
   friend std::ostream& operator<<(std::ostream  &os, Room *rms);
 private:
   std::vector<DIRECTION> exit;
   std::string room_name;
   std::string room_description;
+
+  Item *itm;
 };
 #endif
