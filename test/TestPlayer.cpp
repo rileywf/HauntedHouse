@@ -6,11 +6,8 @@
 #include <string>
 #include "gtest/gtest.h"
 #include "Enemy.h"
-#include "Room.h"
 
 TEST(TestPlayer, ItemTest) {
-  Room* test = LOBBY;
-  Player b(test);
   Player a("Guybrush Twerpwood");
   a.addItem("Toothbrush");
   a.addItem("Teddy Bear");
