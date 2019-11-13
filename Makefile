@@ -35,7 +35,7 @@ all: $(PROGRAM_TEST) memcheck docs static style coverage
 .PHONY: clean
 clean:
 	rm -rf *~ $(SRC)/*.o $(TEST_DIR)/$(TEST_OUTPUT_FILE) \
-	*.gcov *.gcda *.gcno *.orig *.bak testgame $(COVERAGE_DIR) results.coverage bin obj
+	*.gcov *.gcda *.gcno *.orig *.bak testgame $(COVERAGE_DIR) results.coverage bin obj docs/html
 
 $(PROGRAM_TEST): $(TEST_DIR) $(SRC_DIR)
 	$(CXX) $(CCFLAGS) -o $(PROGRAM_TEST) $(INCLUDE) \

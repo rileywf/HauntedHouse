@@ -22,37 +22,63 @@ Room::Room(std::string roomName, std::string roomDescrip) {
   }
 }
 
+/**
+* @return the exits available to the player
+*/
 std::vector<DIRECTION> Room::getDirections() {
   return exit;
 }
+
+/**
+* @param takes a vector of interactable items and sets them in the room.
+*/
 void Room::setRoomItems(std::vector<InteractableItem*> itm) {
   for(int i=0; i<item.size();i++) {
     //this->item.push_back(itm);
   }
 }
 
+/**
+* @param Takes a string input and sets it as the room name.
+*/
 void Room::setName(std::string name) {
   room_name = name;
 }
-
+/**
+* @param Takes a string input and sets the rooms description.
+*/
 void Room::setDescription(std::string roomDescrip) {
   room_description = roomDescrip;
 }
 
+/**
+* @return the room's name.
+*/
 std::string Room::getName() {
   return room_name;
 }
+
+/**
+* @return the rooms description.
+*/
 
 std::string Room::getDescription() {
   return room_description;
 }
 
+/**
+* @param takes a vector of DIRECTIONS and sets the exits
+*/
 void Room::RoomConnect(std::vector<DIRECTION>exit) {
   for(DIRECTION type : exit) {
     this->exit.push_back(type);
   }
 }
 
+/**
+* @param takes an ostream input and a Room class
+* @return the display showing the room details
+*/
 std::ostream& operator<<(std::ostream &os, Room *rms) {
   os << rms->getName() << std::endl;
   os << rms->getDescription() << std::endl;
