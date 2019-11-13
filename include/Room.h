@@ -15,13 +15,13 @@ struct room {
 };
 
 class Room {
-public:
+ public:
   Room() {}
   Room(std::string name, bool hasEnemy, bool hasLock, bool hasNPC);
-  ~Room() {};
+  ~Room() {}
   void setName(std::string name);
   void setLock(bool hasLock);
-  //void setItem(bool hasItem);
+  // void setItem(bool hasItem);
 
   std::string getName();
   bool getLock();
@@ -31,7 +31,7 @@ public:
   void containsEnemy(bool hasEnemy);
   void containsNPC(bool hasNPC);
 
-private:
+ private:
   bool hasLock;
   bool hasEnemy;
   bool hasNPC;
@@ -41,4 +41,5 @@ private:
   //  bool hasItem;
   //  Item item;?
 };
-#endif
+
+#endif  // INCLUDE_ROOM_H_

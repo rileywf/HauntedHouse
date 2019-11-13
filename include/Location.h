@@ -14,8 +14,6 @@ class Location {
   virtual ~Location();
   virtual void setLocation() = 0;
   Room getLocation();
- private:
-
 };
 
 #endif  // INCLUDE_LOCATION_H_
