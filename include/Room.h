@@ -8,19 +8,20 @@
 
 #include <string>
 #include "Delagates.h"
+#include "Location.h"
 
 struct room {
   std::string roomDescription;
   int exits_in_room[4];
 };
 
-class Room {
+class Room : public Location {
 public:
-  Room() {}
-  Room(std::string name, bool hasEnemy, bool hasLock, bool hasNPC);
-  ~Room() {};
+  Room() {};
+  Room(std::string name, bool hasEnemy, bool isLocked, bool hasNPC);
+
   void setName(std::string name);
-  void setLock(bool hasLock);
+  void setLock(bool isLocked);
   //void setItem(bool hasItem);
 
   std::string getName();
@@ -31,12 +32,14 @@ public:
   void containsEnemy(bool hasEnemy);
   void containsNPC(bool hasNPC);
 
+  void setLocation();
+  void getLocation();
+
 private:
-  bool hasLock;
+  bool isLocked;
   bool hasEnemy;
   bool hasNPC;
   std::string roomName;
-  room rms;
   // need to include items
   //  bool hasItem;
   //  Item item;?

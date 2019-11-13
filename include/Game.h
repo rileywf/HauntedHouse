@@ -6,5 +6,10 @@
 
 class Game {
 public:
+  Game();
 
+  void Combat();
+  void movePlayer();
+private:
+  bool combatState;
 };

@@ -5,12 +5,7 @@
 
 #include "Game.h"
 
-class Game {
-public:
-  Game();
+Game::Game() {
 
-  void Combat();
-  void movePlayer();
-private:
-
-};
+  combatState = false;
+}

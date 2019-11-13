@@ -6,9 +6,10 @@
 
 #include "Room.h"
 
-Room::Room(std::string name, bool hasEnemy, bool hasLock, bool hasNPC) {
+
+Room::Room(std::string name, bool hasEnemy, bool isLocked, bool hasNPC) {
   setName(name);
-  setLock(hasLock);
+  setLock(isLocked);
   containsEnemy(hasEnemy);
   containsNPC(hasNPC);
 }
@@ -17,8 +18,8 @@ void Room::setName(std::string name) {
   this->roomName = name;
 }
 
-void Room::setLock(bool hasLock) {
-  this->hasLock = hasLock;
+void Room::setLock(bool isLocked) {
+  this->isLocked = isLocked;
 }
 
 void Room::containsEnemy(bool hasEnemy) {
@@ -35,7 +36,7 @@ std::string Room::getName() {
 }
 
 bool Room::getLock() {
-  return this->hasLock;
+  return this->isLocked;
 }
 
 bool Room::getNPC() {

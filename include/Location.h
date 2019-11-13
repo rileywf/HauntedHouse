@@ -6,16 +6,12 @@
 #ifndef INCLUDE_LOCATION_H_
 #define INCLUDE_LOCATION_H_
 
-#include "Room.h"
 
 class Location {
  public:
-  Location();
-  virtual ~Location();
+  Location() {};
   virtual void setLocation() = 0;
-  Room getLocation();
- private:
-
+  virtual void getLocation() = 0;
 };
 
 #endif  // INCLUDE_LOCATION_H_
