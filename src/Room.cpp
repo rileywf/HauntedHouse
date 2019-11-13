@@ -12,7 +12,7 @@ Room::Room(std::string name, bool hasEnemy, bool isLocked, bool hasNPC) {
   setLock(isLocked);
   containsEnemy(hasEnemy);
   containsNPC(hasNPC);
-}
+};
 
 void Room::setName(std::string name) {
   this->roomName = name;

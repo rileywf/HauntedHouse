@@ -20,6 +20,8 @@ public:
   Room() {};
   Room(std::string name, bool hasEnemy, bool isLocked, bool hasNPC);
 
+  ~Room() {};
+
   void setName(std::string name);
   void setLock(bool isLocked);
   //void setItem(bool hasItem);

@@ -10,8 +10,9 @@
 class Location {
  public:
   Location() {};
-  virtual void setLocation() = 0;
-  virtual void getLocation() = 0;
+  virtual ~Location() {};
+  virtual void setLocation() {};
+  virtual void getLocation() {};
 };
 
 #endif  // INCLUDE_LOCATION_H_
