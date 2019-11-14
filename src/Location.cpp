@@ -5,11 +5,3 @@
 
 #include "Location.h"
 
-
-void Location::setLocation(location r) {
-  room = r;
-}
-
-Location::location Location::getLocation() {
-  return this->room;
-}

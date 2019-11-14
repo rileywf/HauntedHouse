@@ -30,4 +30,13 @@ class file_open_error: public std::runtime_error {
   }
 };
 
+class illegal_item_id_error: public std::runtime_error {
+ public:
+  /**
+  * @param errMessage An error message.
+  */
+  explicit illegal_item_id_error(const char* errMessage) :
+    std::runtime_error(errMessage) {
+  }
+};
 #endif  // INCLUDE_EXCEPTIONS_H_

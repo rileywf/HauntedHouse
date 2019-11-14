@@ -119,11 +119,23 @@ coverage: $(PROGRAM_TEST)
 	#Remove all of the generated files from gcov
 	rm -f *.gc*
 
+coverage: $(PROGRAM_TEST)
+	$(PROGRAM_TEST)
+	# Determine code coverage
+	$(LCOV) --capture --gcov-tool $(GCOV) --directory . --output-file $(COVERAGE_RESULTS)
+	# Only show code coverage for the source code files (not library files)
+	$(LCOV) --extract $(COVERAGE_RESULTS) "*/Mizar/src/*" -o $(COVERAGE_RESULTS)
+	#Generate the HTML reports
+	genhtml $(COVERAGE_RESULTS) --output-directory $(COVERAGE_DIR)
+	#Remove all of the generated files from gcov
+	rm -f *.gc*
+
 static: ${SRC_DIR} ${TEST_DIR}
 		${STATIC_ANALYSIS} --verbose --enable=all ${TEST_DIR} ${SRC_INCLUDE} --suppress=missingInclude
 
 style: ${TEST_DIR} ${SRC_INCLUDE}
 		${STYLE_CHECK} $(SRC_INCLUDE)/* ${TEST_DIR}/*
 
-docs:	${SRC_INCLUDE}
-				doxygen doxyfile
+docs: ${SRC_INCLUDE}
+	doxygen doxyfile
+

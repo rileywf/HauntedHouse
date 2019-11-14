@@ -11,26 +11,20 @@
 /**
 * GameFileOpens: Tests that the main game file will open.
 */
-TEST(SaveGame, DISABLED_GameFileOpens) {
+TEST(SaveGame, SaveFileDoesNotOpen) {
   SaveGame save;
-  std::ofstream oFile;
-
-  EXPECT_THROW(oFile.open(".\test\\testfiles\\test.dat"), file_open_error);
-
-  oFile.close();
-}
-
-/**
-* GameFileOpens: Tests that the main game file will close
-*                 MAY NOT BE NEEDED as is tested in GameFileOpens
-*/
-TEST(SaveGame, GameFileCloses) {
+  std::ifstream inFile("./saves/playersav");
+  EXPECT_THROW(save.Save(inFile), file_open_error);
+  inFile.close();
 }
 
 /**
 * GameSave: Tests that the main game file will save.
 */
 TEST(SaveGame, GameSave) {
+  SaveGame save;
+  Character c;
+  std::ifstream inFile("./saves/playersave");
 }
 
 /**
