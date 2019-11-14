@@ -8,6 +8,7 @@
 #include <iostream>
 #include <map>
 #include <interactableobj.h>
+#include "InteractableItem.h"
 
 
 class Instrument : public InteractableObject {

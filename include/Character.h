@@ -6,16 +6,21 @@
 #define INCLUDE_CHARACTER_H_
 
 #include <string>
+#include <vector>
+#include "Item.h"
 #include "Location.h"
 
-class Character {
+class Character : public InteractableObject {
  public:
+  Character() {}
+  Character(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory);
   explicit Character(std::string s = "Sam") : name{s} {}
   /**
   * @brief This function sets the health stats of the character
   * @param <const int& h> sets health stat
   * @throw throws an illegal_stat_error if its out of range
   */
+  virtual ~Character();
   void setHP(const int& h);
   /**
   * @brief This function gets the Characters health stat
@@ -48,9 +53,13 @@ class Character {
   int getDef() const;
   std::string name;
 
+  std::vector<Item*> getInventory();
+  void pickupItem(Item* item);
+  void setInventory(std::vector<Item*>);
+
  protected:
   /**
-  * variable to srore health of player
+  * variable to score health of player
   */
   int hp = 100;
   /**
@@ -61,6 +70,8 @@ class Character {
   * variable for defence
   */
   int def = 5;
+private:
+  std::vector<Item*> inventory;
 };
 
 #endif  // INCLUDE_CHARACTER_H_

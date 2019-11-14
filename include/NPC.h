@@ -39,6 +39,8 @@ class NPC {
   */
   std::string getDescription();
 
+  std::string name;
+
  private:
   /**
   * integer variable for item

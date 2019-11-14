@@ -13,6 +13,8 @@ Room::Room() {
     exit.push_back(NOEXIT);
   }
 }
+Room::~Room() {
+}
 
 Room::Room(std::string roomName, std::string roomDescrip) {
   room_name = roomName;

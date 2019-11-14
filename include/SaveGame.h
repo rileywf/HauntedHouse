@@ -14,8 +14,8 @@
 
 class SaveGame : public Character {
  public:
-  SaveGame() {}
-  virtual ~SaveGame() {}
+  SaveGame();
+  virtual ~SaveGame();
   void Save(std::ifstream& os);
  protected:
   std::string fileName;

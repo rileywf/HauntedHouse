@@ -13,7 +13,7 @@ class InteractableObject {
   InteractableObject();
   InteractableObject(int objectId, std::string objectName,
                      std::string objectDescription);
-  ~InteractableObject();
+ virtual ~InteractableObject();
 
   int getInteractableObjectId();
   std::string getInteractableObjectName();
@@ -22,7 +22,7 @@ class InteractableObject {
   void setInteractableObjectID(int);
   void setInteractableObjectName(std::string);
   void setInteractableObjDescription(std::string);
-  void use();
+  void print();
  private:
   int id;
   std::string name;

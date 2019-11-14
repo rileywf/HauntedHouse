@@ -12,11 +12,12 @@
 
 class Enemy : public Character {
  public:
+   Enemy(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory);
    /**
     * @brief A Enemy character
     * @param d The creature name of the enemy (default: 100)
     */
-  explicit Enemy(std::string d = "Terrible Trickster") : Character(d) {}
+//  explicit Enemy(std::string d = "Terrible Trickster") : Character(d) {}
 
     /**
      * @brief Opens and returns the contents of a enemy specific idle line

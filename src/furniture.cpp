@@ -10,7 +10,7 @@
 void Furniture::use() {
   std::map<std::string, int>::iterator it;
   it = item.find("Wardrobe");
-  if (canContain=false|| it!=item.find("Wardrobe")) {
+  if (std::canContain=false|| it!=item.find("Wardrobe")) {
     std::cout<< "It does not contain any item"<<std::endl;
   } else
     std::cout<<"The item has been acquired"<<std::endl;

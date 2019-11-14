@@ -8,7 +8,7 @@
 #include <iostream>
 #include <string>
 #include "gtest/gtest.h"
-class InteractableObject {
+class InteractableObj {
 public:
  virtual void use() = 0;
   std::string name;

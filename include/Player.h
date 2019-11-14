@@ -14,8 +14,8 @@
 
 class Player : public Character {
  public:
-  explicit Player(std::string d = "Velma") : Character(d) {}
-  explicit Player(Room *theRoom);
+//  explicit Player(std::string d = "Velma") : Character(d) {}
+  //explicit Player(Room *theRoom);
   void addItem(std::string);
   bool getItem(std::string);
   void removeItem(std::string);

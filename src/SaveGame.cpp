@@ -7,6 +7,10 @@
 #include "SaveGame.h"
 #include "Exceptions.h"
 
+
+SaveGame::~SaveGame() {
+}
+
 void SaveGame::Save(std::ifstream& os) {
   if(!os.is_open()) {
     throw file_open_error("File did not open");

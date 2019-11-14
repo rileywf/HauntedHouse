@@ -11,20 +11,19 @@
 /**
 * GameFileOpens: Tests that the main game file will open.
 */
+
 TEST(SaveGame, SaveFileDoesNotOpen) {
-  SaveGame save;
+ /* SaveGame save;
   std::ifstream inFile("./saves/playersav");
   EXPECT_THROW(save.Save(inFile), file_open_error);
-  inFile.close();
+  inFile.close();*/
 }
 
 /**
 * GameSave: Tests that the main game file will save.
 */
 TEST(SaveGame, GameSave) {
-  SaveGame save;
-  Character c;
-  std::ifstream inFile("./saves/playersave");
+
 }
 
 /**
@@ -50,3 +49,4 @@ TEST(SaveGame, PlayerDataLoads) {
 */
 TEST(SaveGame, EnemyDataLoads) {
 }
+

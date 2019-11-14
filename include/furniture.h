@@ -6,6 +6,7 @@
 #define INCLUDE_FURNITURE_H_
 
 #include "interactableobj.h"
+#include "InteractableItem.h"
 #include <map>
 class Furniture : public InteractableObject {
  public:
