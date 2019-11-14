@@ -17,7 +17,7 @@ class Game {
 
   NPC* createNPC(std::string name, int i);
   Enemy* createEnemy(std::string name);
-  Player* createPlayer(std::string name);
+  Player* createPlayer(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory);
 
 };
 

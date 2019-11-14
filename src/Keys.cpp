@@ -10,3 +10,4 @@ Keys::Keys(int id, std::string name, std::string description, int lock) :
   void Keys::setRoomLockId(int lock) {
     this->roomLockId = lock;
   }
+
