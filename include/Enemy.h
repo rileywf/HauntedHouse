@@ -12,7 +12,7 @@
 
 class Enemy : public Character {
  public:
-   Enemy(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory);
+   Enemy(int id, std::string name, std::string description, int health, int atk, int def);
    /**
     * @brief A Enemy character
     * @param d The creature name of the enemy (default: 100)

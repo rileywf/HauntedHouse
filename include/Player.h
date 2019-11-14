@@ -14,16 +14,17 @@
 
 class Player : public Character {
  public:
+   Player(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory);
 //  explicit Player(std::string d = "Velma") : Character(d) {}
   //explicit Player(Room *theRoom);
-  void addItem(std::string);
-  bool getItem(std::string);
-  void removeItem(std::string);
-  Room getRoomLocation();
+  void addItem(Item*);
+  bool getItem(Item*);
+  void removeItem(Item*);
   std::string getName();
   int attackEnemy(Character);
+//  friend operator=(const Player*);
  private:
-  std::vector<std::string> inventory;
+  std::vector<Item*> inventory;
   Room *theRoom;
 };
 

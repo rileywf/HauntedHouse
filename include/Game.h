@@ -15,8 +15,8 @@ class Game {
   public:
   void run(Player* player, Room* currRoom, std::vector<Room> room);
 
-  NPC* createNPC(std::string name, int i);
-  Enemy* createEnemy(std::string name);
+  NPC* createNPC(int id, std::string name, std::string description, int health, int atk, int def);
+  Enemy* createEnemy(int id, std::string name, std::string description, int health, int atk, int def);
   Player* createPlayer(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory);
 
 };

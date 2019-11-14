@@ -5,8 +5,8 @@
 #include <map>
 #include "Player.h"
 
-Enemy::Enemy(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory) :
-  Character(id, name, description, health, atk, def, inventory) {
+Enemy::Enemy(int id, std::string name, std::string description, int health, int atk, int def) :
+  Character(id, name, description, health, atk, def) {
   }
 
 std::string Enemy::getDialogue(std::map<std::string, int> m) {

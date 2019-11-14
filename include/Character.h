@@ -14,6 +14,7 @@ class Character : public InteractableObject {
  public:
   Character() {}
   Character(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory);
+  Character(int id, std::string name, std::string description, int health, int atk, int def);
   explicit Character(std::string s = "Sam") : name{s} {}
   /**
   * @brief This function sets the health stats of the character

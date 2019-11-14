@@ -9,6 +9,10 @@ Character::Character(int id, std::string name, std::string description, int heal
   InteractableObject(id, name, description) {
 }
 
+Character::Character(int id, std::string name, std::string description, int health, int atk, int def) :
+   InteractableObject(id, name, description) {
+   }
+
 Character::~Character() {
 }
 
