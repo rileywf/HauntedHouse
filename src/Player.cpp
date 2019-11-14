@@ -3,10 +3,10 @@
 #include <string>
 #include <algorithm>
 
-
 Player::Player(Room *room) {
   *theRoom = *room;
 }
+
 
 void Player::addItem(std::string item) {
   inventory.push_back(item);
@@ -25,10 +25,10 @@ void Player::removeItem(std::string item) {
   inventory.erase(remove(inventory.begin(), inventory.end(), item));
 }
 
-std::string Player::getName() {
-  return this->name;
-}
-
+int Player::attackEnemy(Character monster) {
+  int currentHP = monster.getHP();
+  int newHP = currentHP - (atk - monster.getDef());
+  return newHP;
 Room Player::getRoomLocation() {
   return *theRoom;
 }

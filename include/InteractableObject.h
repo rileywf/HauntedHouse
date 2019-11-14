@@ -1,3 +1,7 @@
+/*
+* CPSC 2720 Fall 2019
+* Copyright 2019 Riley Weasel Fat <riley.weaselfat@uleth.ca>
+*/
 #ifndef INCLUDE_INTERACTABLEOBJECT_H_
 #define INCLUDE_INTERACTABLEOBJECT_H_
 
@@ -7,7 +11,8 @@
 class InteractableObject {
  public:
   InteractableObject();
-  InteractableObject(int, std::string, std::string);
+  InteractableObject(int objectId, std::string objectName,
+                     std::string objectDescription);
   ~InteractableObject();
 
   int getInteractableObjectId();
@@ -25,4 +30,4 @@ class InteractableObject {
   bool interactedWith;
 };
 
-#endif // INCLUDE_INTERACTABLEOBJECT_H_
+#endif  // INCLUDE_INTERACTABLEOBJECT_H_

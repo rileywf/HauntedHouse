@@ -1,0 +1,16 @@
+Objective: Find the source of evil causing the disappearances, and survive
+
+Actions:
+use <item name>: use a specific item from your inventory
+
+look: will give a description of the room and if present also a description for
+NPCs
+
+walk <direction>: walk through the different doorways of the current room
+
+answer <answer>: Give the specified word as the answer to a character
+
+Actions in Battle:
+attack: attempt to attack the enemy
+
+use <item name>: use the specified item against the enemy

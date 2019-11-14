@@ -37,4 +37,5 @@ class Room{
   std::vector<InteractableItem*> item;
 
 };
-#endif
+
+#endif  // INCLUDE_ROOM_H_
