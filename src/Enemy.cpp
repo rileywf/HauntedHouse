@@ -1,18 +1,18 @@
-#include "Enemy.h"
-#include <fstream>
-#include <iostream>
 #include <string>
 #include <map>
-#include "Player.h"
-
-Enemy::Enemy(int id, std::string name, std::string description, int health, int atk, int def) :
+#include <fstream>
+#include <iostream>
+#include "Enemy.h"
+Enemy::Enemy(int id, std::string name, std::string description, int health,
+             int atk, int def) :
   Character(id, name, description, health, atk, def) {
-  }
+
+}
 
 std::string Enemy::getDialogue(std::map<std::string, int> m) {
   std::ifstream speech;
   std::string output;
-  int check = m.find(name)->second;
+  int check = m.find(this->name)->second;
   switch (check) {
   case 1 :
     speech.open("dialogue/enemy1.txt");
@@ -32,10 +32,4 @@ std::string Enemy::getDialogue(std::map<std::string, int> m) {
   std::getline(speech, output);
   speech.close();
   return output;
-}
-
-int Enemy::attackPlayer(Character hero) {
-  int currentHP = hero.getHP();
-  int newHP = currentHP - (atk - hero.getDef());
-  return newHP;
 }

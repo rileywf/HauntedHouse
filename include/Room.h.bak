@@ -1,0 +1,17 @@
+/*
+* CPSC 2720 Fall 2019
+* Copyright 2019 Edesiri Okumagba <edesiri.okumagba@uleth.ca>
+* Copyright 2019 Riley Weasel Fat <riley.weaselfat@uleth.ca>
+*/
+#ifndef INCLUDE_ROOM_H_
+#define INCLUDE_ROOM_H_
+
+#include "InteractableObject.h"
+#include "Directions.h"
+
+class Room : public InteractableObject {
+public:
+  Room(int id, std::string name, std::string description, std::vector<DIRECTIONS> types);
+};
+
+#endif  // INCLUDE_ROOM_H_

@@ -8,82 +8,38 @@
 #include "algorithm"
 
 
-Room::Room() {
-  for(int i=0; i<4; i++) {
-    exit.push_back(NOEXIT);
-  }
-}
-Room::~Room() {
-}
-
-Room::Room(std::string roomName, std::string roomDescrip) {
-  room_name = roomName;
-  room_description = roomDescrip;
-  for(int i=0;i<4; i++) {
-      exit.push_back(NOEXIT);
-  }
+Room::Room(int id, std::string name, std::string description, DIRECTION types, DIRECTION types1, DIRECTION types2, DIRECTION types3) {
+  setRoomID(id);
+  setRoomName(name);
+  setRoomDescription(description);
+  setDirections(types);
+  setDirections(types1);
+  setDirections(types2);
+  setDirections(types3);
 }
 
-/**
-* @return the exits available to the player
-*/
-std::vector<DIRECTION> Room::getDirections() {
-  return exit;
+void Room::setRoomID(const int& r) {
+  this->RoomID = r;
+}
+void Room::setRoomName(const std::string& n) {
+  this->roomName = n;
+}
+void Room::setRoomDescription(const std::string& d) {
+  this->description = d;
+}
+void Room::setDirections(DIRECTION& t) {
+  this->direction.push_back(t);
 }
 
-/**
-* @param takes a vector of interactable items and sets them in the room.
-*/
-void Room::setRoomItems(std::vector<InteractableItem*> itm) {
-  for(int i=0; i<item.size();i++) {
-    //this->item.push_back(itm);
-  }
+int& Room::getRoomID() {
+  return this->RoomID;
 }
-
-/**
-* @param Takes a string input and sets it as the room name.
-*/
-void Room::setName(std::string name) {
-  room_name = name;
+std::string& Room::getRoomName() {
+  return this->roomName;
 }
-/**
-* @param Takes a string input and sets the rooms description.
-*/
-void Room::setDescription(std::string roomDescrip) {
-  room_description = roomDescrip;
+std::string& Room::getRoomDescription() {
+  return this->description;
 }
-
-/**
-* @return the room's name.
-*/
-std::string Room::getName() {
-  return room_name;
+std::vector<DIRECTION>& Room::getDirections() {
+  return this->direction;
 }
-
-/**
-* @return the rooms description.
-*/
-
-std::string Room::getDescription() {
-  return room_description;
-}
-
-/**
-* @param takes a vector of DIRECTIONS and sets the exits
-*/
-void Room::RoomConnect(std::vector<DIRECTION>exit) {
-  for(DIRECTION type : exit) {
-    this->exit.push_back(type);
-  }
-}
-
-/**
-* @param takes an ostream input and a Room class
-* @return the display showing the room details
-*/
-std::ostream& operator<<(std::ostream &os, Room *rms) {
-  os << rms->getName() << std::endl;
-  os << rms->getDescription() << std::endl;
-  return os;
-}
-
