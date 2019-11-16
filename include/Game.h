@@ -14,7 +14,7 @@ public:
   void movePlayer(std::vector<Room>& room, int currentRoom, int nextRoom, DIRECTION type);
 
   Player* createPlayer(int id, std::string name, std::string description,
-                           int health, int atk, int def, Item item);
+                           int health, int atk, int def, Item item, int roomID);
 
   Enemy* createEnemy(int id, std::string name, std::string description,
                          int health, int atk, int def);

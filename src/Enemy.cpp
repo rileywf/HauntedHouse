@@ -8,7 +8,7 @@ Enemy::Enemy(int id, std::string name, std::string description, int health,
   Character(id, name, description, health, atk, def) {
 
 }
-
+/*
 std::string Enemy::getDialogue(std::map<std::string, int> m) {
   std::ifstream speech;
   std::string output;
@@ -32,4 +32,10 @@ std::string Enemy::getDialogue(std::map<std::string, int> m) {
   std::getline(speech, output);
   speech.close();
   return output;
+}
+*/
+int Enemy::attackPlayer(Character& hero) {
+  int currentHP = hero.getHP();
+  int newHP = currentHP - (this->getAtk() - hero.getDef());
+  return newHP;
 }

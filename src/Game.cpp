@@ -15,8 +15,8 @@ void Game::run(Player& player, Room& currentRoom, std::vector<Room>& room) {
 
 
 Player* Game::createPlayer(int id, std::string name, std::string description,
-                           int health, int atk, int def, Item inventory) {
-  return new Player(id, name, description, health, atk, def, inventory);
+                           int health, int atk, int def, Item inventory, int roomID) {
+  return new Player(id, name, description, health, atk, def, inventory, roomID);
 }
 
 Enemy* Game::createEnemy(int id, std::string name, std::string description,

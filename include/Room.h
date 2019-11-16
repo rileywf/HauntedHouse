@@ -31,6 +31,7 @@ private:
   std::string roomName;
   std::string description;
   std::vector<DIRECTION> direction;
+  bool hasEnemy;
 };
 
 #endif  // INCLUDE_ROOM_H_

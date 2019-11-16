@@ -77,6 +77,10 @@ void Character::setDef(const int& d) {
   def = d;
 }
 
+int Character::getDef() const {
+  return def;
+}
+
 void Character::storeItem(const Item& item) {
   this->inventory.push_back(item);
 }
