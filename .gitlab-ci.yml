@@ -2,9 +2,6 @@ build:
   stage: build
   script:
     - make testgame
-  artifacts:
-	paths:
-		- testgame
 
 test:
   stage: test
@@ -14,7 +11,7 @@ test:
 pages:
   stage: deploy
   dependencies:
-    - test
+    - testgame
   script:
     - make memcheck
     - make coverage
