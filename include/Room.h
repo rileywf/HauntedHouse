@@ -29,9 +29,9 @@ class Room {
   std::string& getRoomDescription();
   std::string getDirections();
   int getNextID(int, DIRECTION);
+  void setItem(Item*);
   Item* getItem();
   void removeItem();
-  void setItem(Item*);
 
  private:
   int RoomID;

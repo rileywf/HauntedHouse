@@ -33,7 +33,6 @@ Character::Character(int id, std::string name, std::string description,
 Character::~Character(){}
 
 
-
 void Character::setID(const int& id) {
   if (id < 0 || id > 100)
     throw id_out_of_range_error("ID numbers can only be between 0 and 100");
@@ -85,7 +84,6 @@ void Character::setDef(const int& d) {
     throw illegal_stat_error("Def can only be set between 1 and 100");
   def = d;
 }
-
 
 int Character::getDef() const {
   return this->def;

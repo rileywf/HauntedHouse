@@ -21,9 +21,19 @@ Room::Room(int id, std::string name, std::string description, DIRECTION types,
   setItem(item);
 }
 
+void Room::setItem(Item* item) {
+  this->item = item;
+}
+
+Item* Room::getItem() {
+  return this->item;
+}
+void Room::removeItem() {
+  this->item = nullptr;
+}
 void Room::setRoomID(const int& r) {
   if (r < 0 || r > 15)
-    throw room_out_of_range_error("Room ID can only be between 1 and 15");
+    throw room_out_of_range_error("Room ID can only be between 0 and 15");
   else
     this->RoomID = r;
 }
@@ -45,13 +55,6 @@ std::string& Room::getRoomName() {
 }
 std::string& Room::getRoomDescription() {
   return this->description;
-}
-
-Item* Room::getItem() {
-  return this->item;
-}
-void Room::setItem(Item* item) {
-  this->item = item;
 }
 
 std::string Room::getDirections() {

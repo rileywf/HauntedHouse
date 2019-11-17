@@ -8,4 +8,3 @@ Enemy::Enemy(int id, std::string name, std::string description, int health,
   Character(id, name, description, health, atk, def) {
 }
 
-

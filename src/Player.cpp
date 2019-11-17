@@ -7,10 +7,6 @@ Player::Player(int id, std::string name, std::string description, int health, in
 
 }
 
-void Player::setRoomID(const int& r) {
-  this->roomID = r;
-}
-
 int Player::getRoomID() {
   return roomID;
 }
