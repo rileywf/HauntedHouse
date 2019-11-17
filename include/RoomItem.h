@@ -4,25 +4,26 @@
 */
 #ifndef INCLUDED_ROOMITEM_H_
 #define INCLUDED_ROOMITEM_H_
-#include "MasterItem.h"
+#include "Item.h"
 #include <iostream>
 #include <map>
-class RoomItem : public MasterItem {
+class RoomItem : public Item {
  public:
-   RoomItem();
-   /**
-   * @brief Constructor of RoomItem
-   */
-   RoomItem(int itemID, std::string itemName, std::string itemDescription);
+  /**
+  * @brief Constructor of RoomItem
+  */
+  RoomItem(int id, std::string name, std::string description, int itemHasUse);
+
   /**
   * @brief this function implements the play function
   */
-   void useInstrument();
+  void useInstrument();
   /**
   * @brief This function checks to see if furniture contains
   * any items
   */
-   void useFurniture();
+  void useFurniture();
+  void setItemUse(const int& m);
   /**
   * @brief gets item from the furniture
   * @param std::map<std::string, int> item
@@ -59,7 +60,7 @@ class RoomItem : public MasterItem {
   * map used to store int and string variables for furniture
   */
   std::map<std::string, int> item;
-   /**
+  /**
   * map used to store int and string variables for instrument
   */
   std::map<std::string, int> insitem;
@@ -67,7 +68,7 @@ class RoomItem : public MasterItem {
   * Variable to check if the furniture is open or not
   */
   bool lockStatus = false;
-   /**
+  /**
   * Variable to check if the furniture contains any items
   */
   bool canContain = true;
@@ -76,12 +77,16 @@ class RoomItem : public MasterItem {
   */
   std::string name;
   /**
-  * integer to store the items ID
+  * integer to store the id
   */
-  int itemID;
+  int id;
   /**
   * String variable for Description of furniture and instrument
   */
-  std::string Description;
+  std::string description;
+  /**
+  * integer to store use of item
+  */
+  int itemUse;
 };
 #endif // INCLUDED_ROOMITEM_H_
