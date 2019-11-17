@@ -6,7 +6,7 @@ build:
 test:
   stage: test
   script:
-    - test
+    - testgame
 
 pages:
   stage: deploy
