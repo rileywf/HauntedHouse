@@ -6,7 +6,8 @@
 
 #include "Room.h"
 #include <algorithm>
-#include "Exceptions.h"
+#include <vector>
+#include <iostream>
 
 Room::Room(int id, std::string name, std::string description, DIRECTION types,
            DIRECTION types1, DIRECTION types2, DIRECTION types3, Item* item) {
@@ -45,18 +46,122 @@ std::string& Room::getRoomName() {
 std::string& Room::getRoomDescription() {
   return this->description;
 }
-std::vector<DIRECTION>& Room::getDirections() {
-  return this->direction;
+std::string Room::getDirections() {
+  std::string dirs;
+  dirs += "[";
+  for(int i=0; i<4; i++) {
+    if(this->direction.at(i) == NORTH) {
+      dirs += "north ";
+    }
+    if(this->direction.at(i) == SOUTH) {
+      dirs += "south ";
+    }
+    if(this->direction.at(i) == EAST) {
+      dirs += "east ";
+    }
+    if(this->direction.at(i) == WEST) {
+      dirs+= "west";
+    }
+  }
+  dirs+="]";
+  return dirs;
 }
 
-void Room::setItem(Item* item) {
-  this->item = item;
-}
+int Room::getNextID (int roomID, DIRECTION types) {
+  if (roomID == 0) {
+    if (types == SOUTH)
+      return 6;
+    else if (types == WEST)
+      return 2;
+    else
+      return 3;
+  }
 
-Item* Room::getItem() {
-  return this->item;
-}
+  else if (roomID == 1)
+    return 2;
 
-void Room::removeItem() {
-  this->item = nullptr;
-}
+  else if (roomID == 2) {
+    if (types == SOUTH)
+      return 1;
+    else
+      return 8;
+  }
+
+  else if (roomID == 3) {
+    if (types == SOUTH)
+      return 9;
+    else
+      return 5;
+  }
+  else if (roomID == 4) {
+    if (types == SOUTH)
+      return 10;
+    else
+      return 4;
+  }
+
+  else if (roomID == 5) {
+    if (types == SOUTH)
+      return 11;
+    else
+      return 7;
+  }
+
+  else if (roomID == 6) {
+   if (types == NORTH)
+      return 1;
+   else if (types == SOUTH)
+      return 12;
+   else
+    return 6;
+  }
+
+   else if (roomID == 7) {
+    if (types == NORTH)
+      return 3;
+    else
+      return 9;
+   }
+
+   else if (roomID == 8) {
+    if (types == NORTH)
+      return 4;
+    else
+      return 8;
+   }
+
+   else if (roomID == 9) {
+    if (types == NORTH)
+      return 5;
+    else
+      return 15;
+   }
+
+   else if (roomID == 10) {
+    if (types == NORTH)
+      return 6;
+    else
+      return 12;
+   }
+
+   else if (roomID == 11) {
+    if (types == NORTH)
+      return 7;
+    else if (types == EAST)
+      return 13;
+    else
+      return 11;
+   }
+    else if (roomID == 12) {
+      if (types == EAST)
+        return 12;
+      else
+        return 14;
+    }
+    else if (roomID == 13)
+      return 13;
+
+    else
+      return 10;
+   }
+

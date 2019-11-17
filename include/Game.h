@@ -10,16 +10,15 @@
 
 class Game {
 public:
-  void run(Player& p, Room& cR, std::vector<Room>& r);
+  void run(Player* p, Room* cR, std::vector<Room>& r);
   void movePlayer(std::vector<Room>& room, int currentRoom, int nextRoom, DIRECTION type);
 
-  Player* createPlayer(int id, std::string name, std::string description,
-                           int health, int atk, int def, Item item, int roomID);
+  Player* createPlayer();
 
   Enemy* createEnemy(int id, std::string name, std::string description,
                          int health, int atk, int def);
 
-  std::string getMapName(std::vector<Room>& room,int RoomID);
+  std::string getMapDetails(std::vector<Room>& room,int RoomID);
 
   void battle(Player&, Enemy&);
 

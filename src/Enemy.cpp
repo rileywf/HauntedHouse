@@ -6,7 +6,6 @@
 Enemy::Enemy(int id, std::string name, std::string description, int health,
              int atk, int def) :
   Character(id, name, description, health, atk, def) {
-
 }
 
 int Enemy::attackPlayer(Character& hero) {
@@ -14,3 +13,4 @@ int Enemy::attackPlayer(Character& hero) {
   int newHP = currentHP - (this->getAtk() - hero.getDef());
   return newHP;
 }
+

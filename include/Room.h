@@ -26,11 +26,10 @@ public:
   int& getRoomID();
   std::string& getRoomName();
   std::string& getRoomDescription();
-  std::vector<DIRECTION>& getDirections();
-  void setItem(Item*);
+  std::string getDirections();
+  int getNextID(int, DIRECTION);
   Item* getItem();
   void removeItem();
-
 
 private:
   int RoomID;

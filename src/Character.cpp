@@ -4,6 +4,9 @@
 */
 #include <algorithm>
 #include "Character.h"
+#include "InteractableObject.h"
+#include "Item.h"
+#include "Player.h"
 #include "Exceptions.h"
 
 Character::Character(int id, std::string name, std::string description,
@@ -28,6 +31,9 @@ Character::Character(int id, std::string name, std::string description,
 }
 
 Character::~Character(){}
+
+}
+
 
 void Character::setID(const int& id) {
   if (id < 0 || id > 100)
@@ -85,6 +91,10 @@ int Character::getDef() const {
   return def;
 }
 
+int Character::getDef() const {
+  return this->def;
+}
+
 void Character::storeItem(const Item& item) {
   this->inventory.push_back(item);
 }
@@ -95,6 +105,25 @@ void Character::removeItem(const Item& item) {
                          ///TODO IMPLEMENT ME
 }
 
-std::vector<Item>& Character::getInventory() {
-  return this->inventory;
+std::string Character::showInventory() {
+  std::string invn;
+  if(!this->inventory.empty()) {
+
+    for(int i=0; i<inventory.size(); i++) {
+      invn += inventory[i].getItemName();
+      invn += "\n";
+    }
+  } else {
+    invn += "you inventory is empty";
+  }
+
+  return invn;
+}
+
+
+void Character::setLocation(int id){
+  this->currentLocation = id;
+}
+int Character::getLocation() {
+  return this->currentLocation;
 }

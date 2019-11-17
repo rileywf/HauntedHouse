@@ -14,7 +14,6 @@
 class Player : public Character {
 public:
   Player(int id, std::string name, std::string description, int health, int atk, int def, Item item, int roomID);
-  int attackEnemy(Character&);
   void setRoomID(const int& r);
   int getRoomID();
 

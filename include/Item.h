@@ -15,6 +15,7 @@ public:
   virtual ~Item() {}
 
   void setItemUse(const int& m);
+  std::string getItemName();
 
 private:
   int itemUse;
