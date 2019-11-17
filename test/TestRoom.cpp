@@ -43,7 +43,10 @@ TEST(TestRoom, directionTest) {
   Item* item = &i;
   Room r(10, "The Kitchen", "Looks like it hasn't been used in awhile", NORTH,
          WEST, NOEXIT, NOEXIT, item);
+  Room m(12, "Main Hallway", "Come play with us", NOEXIT, NOEXIT, EAST, SOUTH,
+         nullptr);
   EXPECT_EQ("[north west]", r.getDirections());
+  EXPECT_EQ("[east south ]", m.getDirections());
 }
 
 TEST(TestRoom, nextIDTest) {
@@ -59,6 +62,69 @@ TEST(TestRoom, nextIDTest) {
   EXPECT_EQ(0, r.getNextID(id, d));
   id = 2;
   EXPECT_EQ(0, r.getNextID(id, d));
+  d = SOUTH;
+  EXPECT_EQ(7, r.getNextID(id, d));
+  id = 3;
+  EXPECT_EQ(8, r.getNextID(id, d));
+  d = EAST;
+  EXPECT_EQ(4, r.getNextID(id, d));
+  id = 4;
+  EXPECT_EQ(3, r.getNextID(id, d));
+  d = SOUTH;
+  EXPECT_EQ(9, r.getNextID(id, d));
+  id = 5;
+  EXPECT_EQ(10, r.getNextID(id, d));
+  d = NORTH;
+  EXPECT_EQ(6, r.getNextID(id, d));
+  id = 6;
+  EXPECT_EQ(0, r.getNextID(id, d));
+  d = SOUTH;
+  EXPECT_EQ(11, r.getNextID(id, d));
+  d = EAST;
+  EXPECT_EQ(5, r.getNextID(id, d));
+  id = 7;
+  EXPECT_EQ(8, r.getNextID(id, d));
+  d = NORTH;
+  EXPECT_EQ(2, r.getNextID(id, d));
+  id = 8;
+  EXPECT_EQ(3, r.getNextID(id, d));
+  d = WEST;
+  EXPECT_EQ(7, r.getNextID(id, d));
+  id = 9;
+  EXPECT_EQ(14, r.getNextID(id, d));
+  d = NORTH;
+  EXPECT_EQ(4, r.getNextID(id, d));
+  id = 10;
+  EXPECT_EQ(5, r.getNextID(id, d));
+  d = SOUTH;
+  EXPECT_EQ(11, r.getNextID(id, d));
+  id = 11;
+  EXPECT_EQ(10, r.getNextID(id, d));
+  d = NORTH;
+  EXPECT_EQ(6, r.getNextID(id, d));
+  d = EAST;
+  EXPECT_EQ(13, r.getNextID(id, d));
+  id = 12;
+  EXPECT_EQ(13, r.getNextID(id, d));
+  d = WEST;
+  EXPECT_EQ(11, r.getNextID(id, d));
+  id = 13;
+  EXPECT_EQ(12, r.getNextID(id, d));
+  id = 14;
+  EXPECT_EQ(9, r.getNextID(id, d));
+  id = 15;
+  EXPECT_EQ(0, r.getNextID(id, d));
+}
+
+TEST(TestRoom, itemTest) {
+  Room r(7, "Game Closet", "Where'd you got all those toys?",
+         NORTH, SOUTH, EAST, WEST, nullptr);
+  Item i(13, "Credit Card Bill", "That's the scariest thing you've seen", 0);
+  Item* item = &i;
+  r.setItem(item);
+  EXPECT_EQ(item, r.getItem());
+  r.removeItem();
+  EXPECT_EQ(nullptr, r.getItem());
 }
 
 
