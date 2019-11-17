@@ -7,10 +7,24 @@
 #include "Character.h"
 
 
-void Game::run(Player& player, Room& currentRoom, std::vector<Room>& room) {
+void Game::run(Player* player, Room* currentRoom, std::vector<Room>* room) {
   bool isRunning = true;
   std::string input;
   std::string command;
+
+  while(isRunning == true) {
+    std::cout << "Enter a command: ";
+    std::cin >> command;
+
+    if(command == "create") {
+
+    } else if(command == "play") {
+
+    } else if(command == "move") {
+
+    } else if(command == "look") {
+    }
+  }
 }
 
 
@@ -34,20 +48,17 @@ std::string Game::getMapName(std::vector<Room>& rms ,int RoomID) {
 void Game::battle(Player& a, Enemy& b) {
   int attackResult;
   std::cout<<"A battle with a "<<b.getName()<<" has begun!"<<std::endl;
-  while (b.getHP() > 0) {
-    attackResult = a.attackEnemy(b);
+  while(b.getHP() > 0) {
+    attackResult = b.getHP() - ( a.getAtk() - b.getDef());
     b.setHP(attackResult);
-    std::cout<<"You attack "<<b.getName()<<" whose health is now "
-             <<b.getHP()<<std::endl;
-    attackResult = b.attackPlayer(a);
+    std::cout << "You attack " << b.getName() << " whose health is now " << b.getHP() << std::endl;
+    attackResult = a.getHP() - (b.getAtk() - a.getDef());
     a.setHP(attackResult);
-    std::cout<<b.getName()<<" attacks you and your health is now "<<a.getHP()
-             <<std::endl;
-    if (a.getHP() == 0)
-      break;
+    std::cout << b.getName() << " attacks you and your health is now " << a.getHP() << std::endl;
+
+    if(a.getHP() == 0) { break; }
   }
 }
-
 
 
 void Game::loadMap(std::vector<Room>& room) {
