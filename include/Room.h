@@ -6,36 +6,31 @@
 #ifndef INCLUDE_ROOM_H_
 #define INCLUDE_ROOM_H_
 
+#include "InteractableObject.h"
+#include "Directions.h"
 #include <string>
 #include <vector>
-#include "ostream"
-#include "Delagates.h"
-#include "Location.h"
-#include "InteractableItem.h"
 
-class Room{
- public:
-  Room();
-  Room(std::string roomName, std::string roomDescrip);
+class Room {
+public:
+  Room(int id, std::string name, std::string description, DIRECTION types, DIRECTION types1, DIRECTION types2, DIRECTION types3);
 
-  ~Room();
-  std::vector<DIRECTION> getDirections();
-  void setRoomItems(std::vector<InteractableItem*>);
-  void setName(std::string roomName);
-  void setDescription(std::string roomDescrip);
+  void setRoomID(const int& r);
+  void setRoomName(const std::string& n);
+  void setRoomDescription(const std::string& d);
+  void setDirections(DIRECTION& t);
 
-  std::string getName();
-  std::string getDescription();
+  int& getRoomID();
+  std::string& getRoomName();
+  std::string& getRoomDescription();
+  std::vector<DIRECTION>& getDirections();
 
-  void RoomConnect(std::vector<DIRECTION>);
-  friend std::ostream& operator<<(std::ostream  &os, Room *rms);
- private:
-  std::vector<DIRECTION> exit;
-  std::string room_name;
-  std::string room_description;
 
-  std::vector<InteractableItem*> item;
-
+private:
+  int RoomID;
+  std::string roomName;
+  std::string description;
+  std::vector<DIRECTION> direction;
 };
 
 #endif  // INCLUDE_ROOM_H_

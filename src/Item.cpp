@@ -1,15 +1,12 @@
-/*
-* CPSC 2720 Fall 2019
-* Copyright 2019 Riley Weasel Fat <riley.weaselfat@uleth.ca>
-*/
 
 #include "Item.h"
+#include <string>
 
-Item::Item(int id, std::string name, std::string description) : MasterItem(id, name, description) {
+Item::Item(int id, std::string name, std::string description, int itemHasUse) :
+  InteractableObject(id, name, description) {
+  setItemUse(itemHasUse);
 }
 
-Item::~Item() {
-}
-
-void Item::useItem() {
+void Item::setItemUse(const int& m) {
+  this->itemUse = m;
 }

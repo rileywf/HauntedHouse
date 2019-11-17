@@ -6,16 +6,17 @@
 #ifndef INCLUDE_ITEM_H_
 #define INCLUDE_ITEM_H_
 
-#include "MasterItem.h"
-
-class Item : public MasterItem {
+#include "InteractableObject.h"
+#include <string>
+class Item : InteractableObject {
 public:
-  Item(int id, std::string name, std::string description);
-  virtual ~Item();
-  void useItem();
+  Item(int id, std::string name, std::string description, int itemHasUse);
+
+  virtual ~Item() {}
+
+  void setItemUse(const int& m);
 
 private:
   int itemUse;
-  bool myItem; // essentially a sate to see what has happened to the item
 };
 #endif // INCLUDES_ITEM_H_

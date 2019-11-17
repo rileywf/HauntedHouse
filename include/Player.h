@@ -6,26 +6,15 @@
 
 #ifndef INCLUDE_PLAYER_H_
 #define INCLUDE_PLAYER_H_
-
 #include "Character.h"
-#include <string>
 #include <vector>
 #include "Room.h"
+#include "Enemy.h"
 
 class Player : public Character {
- public:
-   Player(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory);
-//  explicit Player(std::string d = "Velma") : Character(d) {}
-  //explicit Player(Room *theRoom);
-  void addItem(Item*);
-  bool getItem(Item*);
-  void removeItem(Item*);
-  std::string getName();
-  int attackEnemy(Character);
-//  friend operator=(const Player*);
- private:
-  std::vector<Item*> inventory;
-  Room *theRoom;
+public:
+  Player(int id, std::string name, std::string description, int health, int atk, int def, Item item);
+  int attackEnemy(Character&);
 };
 
 #endif  // INCLUDE_PLAYER_H_

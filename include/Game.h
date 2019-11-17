@@ -4,22 +4,26 @@
 */
 #ifndef INCLUDE_GAME_H_
 #define INCLUDE_GAME_H_
-
 #include "Player.h"
-#include "Room.h"
 #include "Enemy.h"
-#include "NPC.h"
-
+#include "Room.h"
 
 class Game {
-  public:
-  void run(Player* player, Room* currRoom, std::vector<Room> room);
+public:
+  void run(Player& p, Room& cR, std::vector<Room>& r);
+  void movePlayer(std::vector<Room>& room, int currentRoom, int nextRoom, DIRECTION type);
 
-  NPC* createNPC(int id, std::string name, std::string description, int health, int atk, int def);
-  Enemy* createEnemy(int id, std::string name, std::string description, int health, int atk, int def);
-  Player* createPlayer(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory);
+  Player* createPlayer(int id, std::string name, std::string description,
+                           int health, int atk, int def, Item item);
 
+  Enemy* createEnemy(int id, std::string name, std::string description,
+                         int health, int atk, int def);
+
+  std::string getMapName(std::vector<Room>& room,int RoomID);
+
+  void battle(Player&, Enemy&);
+
+  void loadMap(std::vector<Room>& room);
 };
-
 
 #endif  // INCLUDE_GAME_H_

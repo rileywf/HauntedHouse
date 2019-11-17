@@ -38,6 +38,7 @@ class illegal_item_id_error: public std::runtime_error {
   explicit illegal_item_id_error(const char* errMessage) :
     std::runtime_error(errMessage) {
   }
+};
 
 class illegal_name_length_error: public std::runtime_error {
 public:
@@ -48,5 +49,11 @@ public:
     std::runtime_error(errMessage) {
     }
 };
+
+class direction_out_of_bounds: public std::runtime_error {
+public:
+  explicit direction_out_of_bounds(const char* errMessage) :
+  std::runtime_error(errMessage) {
+  }
 };
 #endif  // INCLUDE_EXCEPTIONS_H_

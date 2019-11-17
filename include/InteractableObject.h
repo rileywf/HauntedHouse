@@ -7,27 +7,22 @@
 
 #include <string>
 
-
 class InteractableObject {
  public:
-  InteractableObject();
-  InteractableObject(int objectId, std::string objectName,
-                     std::string objectDescription);
- virtual ~InteractableObject();
+  InteractableObject(int id, std::string name, std::string description);
 
-  int getInteractableObjectId();
+  int getInteractableObjectID();
   std::string getInteractableObjectName();
   std::string getInteractableObjectDescription();
 
-  void setInteractableObjectID(int);
-  void setInteractableObjectName(std::string);
-  void setInteractableObjDescription(std::string);
-  void print();
+  void setInteractableObjectID(int&);
+  void setInteractableObjectName(std::string&);
+  void setInteractableObjDescription(std::string&);
  private:
   int id;
   std::string name;
   std::string description;
-  bool interactedWith;
 };
+
 
 #endif  // INCLUDE_INTERACTABLEOBJECT_H_

@@ -2,18 +2,53 @@
 * CPSC 2720 Fall 2019
 * Copyright Austin Kelly <austin.kelly@uleth.ca>
 */
+#include <algorithm>
 #include "Character.h"
 #include "Exceptions.h"
 
-Character::Character(int id, std::string name, std::string description, int health, int atk, int def, std::vector<Item*> inventory) :
-  InteractableObject(id, name, description) {
+Character::Character(int id, std::string name, std::string description,
+                     int health, int atk, int def, Item item) {
+  setID(id);
+  setName(name);
+  setDescription(description);
+  setHP(health);
+  setAtk(atk);
+  setDef(def);
+  storeItem(item);
 }
 
-Character::Character(int id, std::string name, std::string description, int health, int atk, int def) :
-   InteractableObject(id, name, description) {
-   }
+Character::Character(int id, std::string name, std::string description,
+                     int health, int atk, int def) {
+  setID(id);
+  setName(name);
+  setDescription(description);
+  setHP(health);
+  setAtk(atk);
+  setDef(def);
+}
 
-Character::~Character() {
+
+void Character::setID(const int& id) {
+  this->id = id;
+}
+int Character::getID() const {
+  return this->id;
+}
+
+void Character::setName(const std::string& n) {
+  this->name = n;
+}
+std::string Character::getName() const {
+  return this->name;
+}
+
+
+void Character::setDescription(const std::string& d) {
+  this->description = d;
+}
+
+std::string Character::getDescription() const {
+  return this->description;
 }
 
 void Character::setHP(const int& h) {
@@ -42,16 +77,16 @@ void Character::setDef(const int& d) {
   def = d;
 }
 
-int Character::getDef() const {
-  return def;
-}
-void Character::setInventory(std::vector<Item*> item) {
-  this->inventory = item;
+void Character::storeItem(const Item& item) {
+  this->inventory.push_back(item);
 }
 
-std::vector<Item*> Character::getInventory() {
-  return this->inventory;
+void Character::removeItem(const Item& item) {
+/*  auto it = std::find_if(this->inventory.begin(), this->inventory.end(),
+                         [&](const Item& myitem){return myitem.id == item.id;});*/
+                         ///TODO IMPLEMENT ME
 }
-void Character::pickupItem(Item* item) {
-  this->inventory.push_back(item);
+
+std::vector<Item>& Character::getInventory() {
+  return this->inventory;
 }
