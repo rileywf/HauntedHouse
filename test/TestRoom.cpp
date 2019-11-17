@@ -38,8 +38,8 @@ EXPECT_EQ("All clean and tidy", r.getRoomDescription());
 TEST(TestRoom, directionTest){
 Item i (2, "Stick of Gum", "Always need fresh breath", 1);
 Item* item = &i;
-Room r(10, "The Kitchen", "Looks like it hasn't been used in awhile", NORTH, NOEXIT, NOEXIT, NOEXIT, item);
-
+Room r(10, "The Kitchen", "Looks like it hasn't been used in awhile", NORTH, WEST, NOEXIT, NOEXIT, item);
+EXPECT_EQ("[north west]", r.getDirections());
 }
 
 
