@@ -8,7 +8,7 @@
 #include "algorithm"
 
 
-Room::Room(int id, std::string name, std::string description, DIRECTION types, DIRECTION types1, DIRECTION types2, DIRECTION types3) {
+Room::Room(int id, std::string name, std::string description, DIRECTION types, DIRECTION types1, DIRECTION types2, DIRECTION types3, Item* item) {
   setRoomID(id);
   setRoomName(name);
   setRoomDescription(description);
@@ -16,6 +16,7 @@ Room::Room(int id, std::string name, std::string description, DIRECTION types, D
   setDirections(types1);
   setDirections(types2);
   setDirections(types3);
+  setItem(item);
 }
 
 void Room::setRoomID(const int& r) {
@@ -42,4 +43,16 @@ std::string& Room::getRoomDescription() {
 }
 std::vector<DIRECTION>& Room::getDirections() {
   return this->direction;
+}
+
+void Room::setItem(Item* item) {
+  this->item = item;
+}
+
+Item* Room::getItem() {
+  return this->item;
+}
+
+void Room::removeItem() {
+  this->item = nullptr;
 }

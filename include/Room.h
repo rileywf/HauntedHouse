@@ -8,12 +8,14 @@
 
 #include "InteractableObject.h"
 #include "Directions.h"
+#include "Item.h"
 #include <string>
 #include <vector>
 
 class Room {
 public:
-  Room(int id, std::string name, std::string description, DIRECTION types, DIRECTION types1, DIRECTION types2, DIRECTION types3);
+  Room(int id, std::string name, std::string description, DIRECTION types, DIRECTION types1, DIRECTION types2, DIRECTION types3, Item* item);
+
 
   void setRoomID(const int& r);
   void setRoomName(const std::string& n);
@@ -24,6 +26,9 @@ public:
   std::string& getRoomName();
   std::string& getRoomDescription();
   std::vector<DIRECTION>& getDirections();
+  void setItem(Item*);
+  Item* getItem();
+  void removeItem();
 
 
 private:
@@ -32,6 +37,7 @@ private:
   std::string description;
   std::vector<DIRECTION> direction;
   bool hasEnemy;
+  Item* item;
 };
 
 #endif  // INCLUDE_ROOM_H_

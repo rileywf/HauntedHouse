@@ -51,14 +51,14 @@ void Game::battle(Player& a, Enemy& b) {
 
 
 void Game::loadMap(std::vector<Room>& room) {
-  room.push_back(Room(0, "lobby", "the Lobby", NOEXIT, SOUTH, EAST, WEST));
-  room.push_back(Room(1, "Room1", "Room1", NOEXIT, NOEXIT, EAST, NOEXIT));
-  room.push_back(Room(2, "Room2", "Room2", SOUTH, EAST, NOEXIT, NOEXIT));
-  room.push_back(Room(3, "Room3", "Room3", SOUTH, EAST, NOEXIT, NOEXIT));
-  room.push_back(Room(4, "Room4", "Room4", SOUTH, EAST, NOEXIT, NOEXIT));
-  room.push_back(Room(5, "Room5", "Room5", SOUTH, EAST, NOEXIT, NOEXIT));
-  room.push_back(Room(6, "Room6", "Room6", SOUTH, EAST, NOEXIT, NOEXIT));
-  room.push_back(Room(7, "Room7", "Room7", SOUTH, EAST, NOEXIT, NOEXIT));
-  room.push_back(Room(8, "Room8", "Room8", SOUTH, EAST, NOEXIT, NOEXIT));
-  room.push_back(Room(9, "Room9", "Room9", SOUTH, EAST, NOEXIT, NOEXIT));
+  room.push_back(Room(0, "lobby", "the Lobby", NOEXIT, SOUTH, EAST, WEST, nullptr));
+  room.push_back(Room(1, "Room1", "Room1", NOEXIT, NOEXIT, EAST, NOEXIT, nullptr));
+  room.push_back(Room(2, "Room2", "Room2", SOUTH, EAST, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(3, "Room3", "Room3", SOUTH, EAST, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(4, "Room4", "Room4", SOUTH, EAST, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(5, "Room5", "Room5", SOUTH, EAST, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(6, "Room6", "Room6", SOUTH, EAST, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(7, "Room7", "Room7", SOUTH, EAST, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(8, "Room8", "Room8", SOUTH, EAST, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(9, "Room9", "Room9", SOUTH, EAST, NOEXIT, NOEXIT, nullptr));
 }
