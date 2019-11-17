@@ -63,4 +63,10 @@ public:
     std::runtime_error(errMessage) {
     }
 };
+class room_out_of_range_error: public std::runtime_error {
+public:
+  explicit room_out_of_range_error(const char* errMessage) :
+    std::runtime_error(errMessage) {
+    }
+};
 #endif  // INCLUDE_EXCEPTIONS_H_

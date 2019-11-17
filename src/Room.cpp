@@ -5,10 +5,11 @@
 */
 
 #include "Room.h"
-#include "algorithm"
+#include <algorithm>
+#include "Exceptions.h"
 
-
-Room::Room(int id, std::string name, std::string description, DIRECTION types, DIRECTION types1, DIRECTION types2, DIRECTION types3, Item* item) {
+Room::Room(int id, std::string name, std::string description, DIRECTION types,
+           DIRECTION types1, DIRECTION types2, DIRECTION types3, Item* item) {
   setRoomID(id);
   setRoomName(name);
   setRoomDescription(description);
@@ -20,7 +21,10 @@ Room::Room(int id, std::string name, std::string description, DIRECTION types, D
 }
 
 void Room::setRoomID(const int& r) {
-  this->RoomID = r;
+  if (r < 1 || r > 15)
+    throw room_out_of_range_error("Room ID can only be between 1 and 15");
+  else
+    this->RoomID = r;
 }
 void Room::setRoomName(const std::string& n) {
   this->roomName = n;

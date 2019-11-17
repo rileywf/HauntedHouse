@@ -9,6 +9,7 @@
 #include "InteractableObject.h"
 #include "Directions.h"
 #include "Item.h"
+#include "Exceptions.h"
 #include <string>
 #include <vector>
 
