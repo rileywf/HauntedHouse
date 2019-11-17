@@ -7,6 +7,7 @@
 
 #include <string>
 
+
 class InteractableObject {
  public:
   InteractableObject(int id, std::string name, std::string description);

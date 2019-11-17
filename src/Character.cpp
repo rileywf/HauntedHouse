@@ -4,6 +4,9 @@
 */
 #include <algorithm>
 #include "Character.h"
+#include "InteractableObject.h"
+#include "Item.h"
+#include "Player.h"
 #include "Exceptions.h"
 
 Character::Character(int id, std::string name, std::string description,
@@ -25,6 +28,10 @@ Character::Character(int id, std::string name, std::string description,
   setHP(health);
   setAtk(atk);
   setDef(def);
+}
+
+Character::~Character() {
+
 }
 
 
@@ -91,6 +98,25 @@ void Character::removeItem(const Item& item) {
                          ///TODO IMPLEMENT ME
 }
 
-std::vector<Item>& Character::getInventory() {
-  return this->inventory;
+std::string Character::showInventory() {
+  std::string invn;
+  if(!this->inventory.empty()) {
+
+    for(int i=0; i<inventory.size(); i++) {
+      invn += inventory[i].getItemName();
+      invn += "\n";
+    }
+  } else {
+    invn += "you inventory is empty";
+  }
+
+  return invn;
+}
+
+
+void Character::setLocation(int id){
+  this->currentLocation = id;
+}
+int Character::getLocation() {
+  return this->currentLocation;
 }

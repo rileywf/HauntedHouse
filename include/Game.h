@@ -18,7 +18,7 @@ public:
   Enemy* createEnemy(int id, std::string name, std::string description,
                          int health, int atk, int def);
 
-  std::string getMapName(std::vector<Room>& room,int RoomID);
+  std::string getMapDetails(std::vector<Room>& room,int RoomID);
 
   void battle(Player&, Enemy&);
 

@@ -23,8 +23,8 @@ public:
   int& getRoomID();
   std::string& getRoomName();
   std::string& getRoomDescription();
-  std::vector<DIRECTION>& getDirections();
-
+  std::string getDirections();
+  int getNextID(int, DIRECTION);
 
 private:
   int RoomID;

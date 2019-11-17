@@ -39,16 +39,21 @@ public:
 
   void storeItem(const Item& item);
   void removeItem(const Item& item);
-  std::vector<Item>& getInventory();
+  std::string showInventory();
+
+  void setLocation(int);
+  int getLocation();
 
 protected:
   std::string name;
-  std::string description;private:
+  std::string description;
+private:
   int id;
   int hp;
   int atk;
   int def;
   std::vector<Item> inventory;
+  int currentLocation;
 };
 
 #endif  // INCLUDE_CHARACTER_H_
