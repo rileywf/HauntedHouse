@@ -26,4 +26,20 @@ r.setRoomName("The Fantastical and Whimsical Ballroom");
 EXPECT_EQ("The Fantastical and Whimsical Ballroom", r.getRoomName());
 }
 
+TEST(TestRoom, descriptionTest) {
+Item i (14, "Car Keys", "You knew you had forgotten them somewhere", 0);
+Item* item = &i;
+Room r(4, "The Garage", "Could use a cleaning", NORTH, EAST, SOUTH, WEST, item);
+EXPECT_EQ("Could use a cleaning", r.getRoomDescription());
+r.setRoomDescription("All clean and tidy");
+EXPECT_EQ("All clean and tidy", r.getRoomDescription());
+}
+
+TEST(TestRoom, directionTest){
+Item i (2, "Stick of Gum", "Always need fresh breath", 1);
+Item* item = &i;
+Room r(10, "The Kitchen", "Looks like it hasn't been used in awhile", NORTH, NOEXIT, NOEXIT, NOEXIT, item);
+
+}
+
 

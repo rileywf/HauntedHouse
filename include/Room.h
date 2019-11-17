@@ -28,6 +28,7 @@ public:
   std::string& getRoomDescription();
   std::string getDirections();
   int getNextID(int, DIRECTION);
+  void setItem(Item*);
   Item* getItem();
   void removeItem();
 

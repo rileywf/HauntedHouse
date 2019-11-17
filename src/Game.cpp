@@ -129,17 +129,17 @@ void Game::battle(Player& a, Enemy& b) {
 void Game::loadMap(std::vector<Room>& room) {
   room.push_back(Room(0, "lobby", "the Lobby", NOEXIT, SOUTH, EAST, WEST, nullptr));
   room.push_back(Room(1, "Room1", "Room1", NOEXIT, NOEXIT, EAST, NOEXIT, nullptr));
-  room.push_back(Room(2, "Room2", "Room2", NOEXIT, SOUTH, NOEXIT, WEST));
-  room.push_back(Room(3, "Room3", "Room3", NOEXIT, SOUTH, EAST, NOEXIT));
-  room.push_back(Room(4, "Room4", "Room4", NOEXIT, SOUTH, NOEXIT, WEST));
-  room.push_back(Room(5, "Room5", "Room5", NOEXIT, SOUTH, EAST, NOEXIT));
-  room.push_back(Room(6, "Room6", "Room6", NORTH, SOUTH, NOEXIT, WEST));
-  room.push_back(Room(7, "Room7", "Room7", NORTH, NOEXIT, EAST, NOEXIT));
-  room.push_back(Room(8, "Room8", "Room8", NORTH, NOEXIT, NOEXIT, WEST));
-  room.push_back(Room(9, "Room9", "Room9", NORTH, SOUTH, NOEXIT, NOEXIT));
-  room.push_back(Room(9, "Room10", "Room10", NORTH, NOEXIT, EAST, NOEXIT));
-  room.push_back(Room(9, "Room11", "Room11", NORTH, NOEXIT, EAST, WEST));
-  room.push_back(Room(9, "Room12", "Room12", NOEXIT, NOEXIT, EAST, WEST));
-  room.push_back(Room(9, "Room13", "Room13", NOEXIT, NOEXIT, NOEXIT, WEST));
-  room.push_back(Room(9, "Room14", "Room14", NORTH, NOEXIT, NOEXIT, NOEXIT));
+  room.push_back(Room(2, "Room2", "Room2", NOEXIT, SOUTH, NOEXIT, WEST, nullptr));
+  room.push_back(Room(3, "Room3", "Room3", NOEXIT, SOUTH, EAST, NOEXIT, nullptr));
+  room.push_back(Room(4, "Room4", "Room4", NOEXIT, SOUTH, NOEXIT, WEST, nullptr));
+  room.push_back(Room(5, "Room5", "Room5", NOEXIT, SOUTH, EAST, NOEXIT, nullptr));
+  room.push_back(Room(6, "Room6", "Room6", NORTH, SOUTH, NOEXIT, WEST, nullptr));
+  room.push_back(Room(7, "Room7", "Room7", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
+  room.push_back(Room(8, "Room8", "Room8", NORTH, NOEXIT, NOEXIT, WEST, nullptr));
+  room.push_back(Room(9, "Room9", "Room9", NORTH, SOUTH, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(9, "Room10", "Room10", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
+  room.push_back(Room(9, "Room11", "Room11", NORTH, NOEXIT, EAST, WEST, nullptr));
+  room.push_back(Room(9, "Room12", "Room12", NOEXIT, NOEXIT, EAST, WEST, nullptr));
+  room.push_back(Room(9, "Room13", "Room13", NOEXIT, NOEXIT, NOEXIT, WEST, nullptr));
+  room.push_back(Room(9, "Room14", "Room14", NORTH, NOEXIT, NOEXIT, NOEXIT, nullptr));
 }
