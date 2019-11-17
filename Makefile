@@ -1,6 +1,6 @@
 PROJECT_DIR = Mizar
 PROGRAM_TEST = testgame
-PROGRAM_GAME = game
+PROGRAM_GAME = hauntedhouse
 
 CXX = g++
 CXXFLAGS = -std=c++11
@@ -12,6 +12,7 @@ SRC_DIR = src
 
 TEST_DIR = test
 TEST_OUTPUT_FILE = testfiles/gamedata.dat
+GAME_DIR = game
 
 SRC_INCLUDE = include
 INCLUDE = -I $(SRC_INCLUDE)
@@ -35,11 +36,15 @@ all: $(PROGRAM_TEST) memcheck docs static style coverage
 .PHONY: clean
 clean:
 	rm -rf *~ $(SRC)/*.o $(TEST_DIR)/$(TEST_OUTPUT_FILE) \
-	*.gcov *.gcda *.gcno *.orig *.bak testgame $(COVERAGE_DIR) results.coverage bin obj
+	*.gcov *.gcda *.gcno *.orig *.bak testgame $(GAME_DIR)/hauntedhouse  $(COVERAGE_DIR) results.coverage bin obj
 
 $(PROGRAM_TEST): $(TEST_DIR) $(SRC_DIR)
 	$(CXX) $(CCFLAGS) -o $(PROGRAM_TEST) $(INCLUDE) \
 	$(TEST_DIR)/*.cpp $(SRC_DIR)/*.cpp $(LINKFLAGS)
+
+$(PROGRAM_GAME) : $(SRC_DIR)
+	$(CXX) $(CCFLAGS) -o game/$(PROGRAM_GAME) $(INCLUDE) \
+	$(GAME_DIR)/*.cpp $(SRC_DIR)/*.cpp $(LINKFLAGS)
 
 memcheck: $(PROGRAM_TEST)
 	valgrind --tool=memcheck --leak-check=yes $(PROGRAM_TEST)

@@ -2,7 +2,6 @@
 * CPSC 2720 Fall 2019
 * Copyright Austin Kelly <austin.kelly@uleth.ca>
 */
-#include "NPC.h"
 #include <string>
 #include <map>
 #include "Exceptions.h"
