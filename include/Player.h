@@ -14,7 +14,6 @@
 class Player : public Character {
 public:
   Player(int id, std::string name, std::string description, int health, int atk, int def, Item item);
-  int attackEnemy(Character&);
 };
 
 #endif  // INCLUDE_PLAYER_H_

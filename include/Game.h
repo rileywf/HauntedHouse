@@ -10,7 +10,7 @@
 
 class Game {
 public:
-  void run(Player& p, Room& cR, std::vector<Room>& r);
+  void run(Player* p, Room* cR, std::vector<Room>* r);
   void movePlayer(std::vector<Room>& room, int currentRoom, int nextRoom, DIRECTION type);
 
   Player* createPlayer(int id, std::string name, std::string description,
