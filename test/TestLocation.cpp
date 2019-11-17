@@ -4,4 +4,3 @@
 */
 
 #include "gtest/gtest.h"
-#include "Location.h"

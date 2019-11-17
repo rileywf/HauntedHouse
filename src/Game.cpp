@@ -3,11 +3,12 @@
 #include <iostream>
 #include "Game.h"
 #include "Room.h"
+#include "Item.h"
 #include "Player.h"
 #include "Character.h"
 
 
-void Game::run(Player* player, Room* currentRoom, std::vector<Room>* room) {
+void Game::run(Player* player, Room* currentRoom, std::vector<Room>& room) {
   bool isRunning = true;
   std::string input;
   std::string command;
@@ -15,21 +16,38 @@ void Game::run(Player* player, Room* currentRoom, std::vector<Room>* room) {
   while(isRunning == true) {
     std::cout << "Enter a command: ";
     std::cin >> command;
-
     if(command == "create") {
-
+        createPlayer();
     } else if(command == "play") {
 
     } else if(command == "move") {
 
     } else if(command == "look") {
+    } else if (command == "exit") {
+      std::cout << "Would you like to end the game?(yes or no)";
+      std::cin >> input;
+      if(input=="yes") {
+        isRunning=false;
+      }
     }
+    std::cin.clear();
   }
 }
 
 
-Player* Game::createPlayer(int id, std::string name, std::string description,
-                           int health, int atk, int def, Item inventory) {
+Player* Game::createPlayer() {
+  int id, health, atk, def;
+  std::string name;
+  std::string description;
+  Item inventory(0, "car keys", "a pair of keys",1);
+
+  std::cout << "Enter a name: ";
+  std::cin >> name;
+  description = "The player named " + name;
+  id = 0;
+  health = 20;
+  atk = 8;
+  def = 4;
   return new Player(id, name, description, health, atk, def, inventory);
 }
 
@@ -59,7 +77,6 @@ void Game::battle(Player& a, Enemy& b) {
     if(a.getHP() == 0) { break; }
   }
 }
-
 
 void Game::loadMap(std::vector<Room>& room) {
   room.push_back(Room(0, "lobby", "the Lobby", NOEXIT, SOUTH, EAST, WEST));

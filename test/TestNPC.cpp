@@ -2,7 +2,8 @@
 * CPSC 2720 Fall 2019
 * Copyright Austin Kelly <austin.kelly@uleth.ca>
 */
-#include "NPC.h"
+/*
+//#include "NPC.h"
 #include <string>
 #include <map>
 #include "Exceptions.h"
@@ -49,4 +50,4 @@ TEST(TestNPC, descriptionTest) {
   std::string test = "The young women with pigtails has a solemn expression";
   a.setDescription(test);
   EXPECT_EQ(test, a.getDescription());
-}
+}*/
