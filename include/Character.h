@@ -10,12 +10,12 @@
 #include <string>
 #include <vector>
 
-class InteractableObject;
-
 class Character {
-public:
-  Character(int id, std::string name, std::string description, int health, int atk, int def, Item item);
-  Character(int id, std::string name, std::string description, int health, int atk, int def);
+ public:
+  Character(int id, std::string name, std::string description,
+             int health, int atk, int def, Item item);
+  Character(int id, std::string name, std::string description,
+             int health, int atk, int def);
 
   ~Character();
   void setID(const int& id);
@@ -44,10 +44,11 @@ public:
   void setLocation(int);
   int getLocation();
 
-protected:
+ protected:
   std::string name;
   std::string description;
-private:
+
+ private:
   int id;
   int hp;
   int atk;

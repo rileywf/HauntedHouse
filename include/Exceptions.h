@@ -41,32 +41,33 @@ class illegal_item_id_error: public std::runtime_error {
 };
 
 class illegal_name_length_error: public std::runtime_error {
-public:
+ public:
   /**
   * @param errMessage An error message.
   */
   explicit illegal_name_length_error(const char* errMessage) :
     std::runtime_error(errMessage) {
-    }
+  }
 };
 
 class direction_out_of_bounds: public std::runtime_error {
-public:
+ public:
   explicit direction_out_of_bounds(const char* errMessage) :
-  std::runtime_error(errMessage) {
+    std::runtime_error(errMessage) {
   }
 };
 
 class id_out_of_range_error: public std::runtime_error {
-public:
+ public:
   explicit id_out_of_range_error(const char* errMessage) :
     std::runtime_error(errMessage) {
-    }
+  }
 };
+
 class room_out_of_range_error: public std::runtime_error {
-public:
+ public:
   explicit room_out_of_range_error(const char* errMessage) :
     std::runtime_error(errMessage) {
-    }
+  }
 };
 #endif  // INCLUDE_EXCEPTIONS_H_
