@@ -1,3 +1,7 @@
+/*
+* CPSC 2720 Fall 2019
+* Copyright 2019 Riley Weasel Fat <riley.weaselfat@uleth.ca>
+*/
 #include <vector>
 #include <string>
 #include <iostream>
@@ -7,10 +11,8 @@
 #include "Player.h"
 #include "Character.h"
 
-
 void Game::run(Player* player, Room* currentRoom, std::vector<Room>& room) {
   player->setLocation(0);
-  int theMove;
   bool isRunning = true;
   std::string input;
   std::string command;
@@ -33,7 +35,7 @@ void Game::run(Player* player, Room* currentRoom, std::vector<Room>& room) {
       std::cin >> input;
       if (input == "north") {
           int theMove = room.at(player->getLocation()).getNextID(player->getLocation(), NORTH);
-        player->setLocation(theMove);
+          player->setLocation(theMove);
       } else if (input == "south") {
         int theMove = room.at(player->getLocation()).getNextID(player->getLocation(), SOUTH);
         player->setLocation(theMove);
@@ -73,7 +75,6 @@ void Game::run(Player* player, Room* currentRoom, std::vector<Room>& room) {
   }
 }
 
-
 Player* Game::createPlayer() {
   int id, health, atk, def;
   std::string name;
@@ -95,7 +96,6 @@ Enemy* Game::createEnemy(int id, std::string name, std::string description,
   return new Enemy(id, name, description, health, atk, def);
 }
 
-
 std::string Game::getMapDetails(std::vector<Room>& rms, int RoomID) {
   std::string stuff;
   stuff += "Room:" + rms.at(RoomID).getRoomName();
@@ -105,8 +105,6 @@ std::string Game::getMapDetails(std::vector<Room>& rms, int RoomID) {
   stuff += "Directions: " + rms.at(RoomID).getDirections();
   return stuff;
 }
-
-
 
 void Game::battle(Player& a, Enemy& b) {
   int attackResult;
