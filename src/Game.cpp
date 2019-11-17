@@ -138,7 +138,7 @@ void Game::loadMap(std::vector<Room>& room) {
   room.push_back(Room(7, "Room7", "Room7", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
   room.push_back(Room(8, "Room8", "Room8", NORTH, NOEXIT, NOEXIT, WEST, nullptr));
   room.push_back(Room(9, "Room9", "Room9", NORTH, SOUTH, NOEXIT, NOEXIT, nullptr));
-  room.push_back(Room(10, "", "Room10", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
+  room.push_back(Room(10, "room 10", "Room10", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
   room.push_back(Room(11, "south dinging hall", "It's a bib dining hall", NORTH, NOEXIT, EAST, WEST, nullptr));
   room.push_back(Room(12, "Hallway", "long hallway", NOEXIT, NOEXIT, EAST, WEST, nullptr));
   room.push_back(Room(13, "Bedroom", "You're in a bedroom", NOEXIT, NOEXIT, NOEXIT, WEST, nullptr));
