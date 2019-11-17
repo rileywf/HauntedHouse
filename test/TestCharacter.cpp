@@ -32,8 +32,8 @@ TEST(TestCharacter, defTest) {
   EXPECT_THROW(c.setDef(78956), illegal_stat_error);
   EXPECT_THROW(c.setDef(-89), illegal_stat_error);
   EXPECT_THROW(c.setDef(0), illegal_stat_error);
-  EXPECT_NO_THROW(c.setAtk(10));
-  EXPECT_EQ(10, c.getAtk());
+  EXPECT_NO_THROW(c.setDef(10));
+  EXPECT_EQ(10, c.getDef());
 }
 
 TEST(TestCharacter, nameTest) {
@@ -49,6 +49,7 @@ TEST(TestCharacter, idTest) {
   EXPECT_THROW(c.setID(1056), id_out_of_range_error);
   EXPECT_NO_THROW(c.setID(0));
   EXPECT_NO_THROW(c.setID(100));
+  EXPECT_EQ(100, c.getID());
   EXPECT_NO_THROW(c.setID(56));
 }
 
