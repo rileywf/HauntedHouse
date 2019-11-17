@@ -14,8 +14,9 @@
 #include <vector>
 
 class Room {
-public:
-  Room(int id, std::string name, std::string description, DIRECTION types, DIRECTION types1, DIRECTION types2, DIRECTION types3, Item* item);
+ public:
+  Room(int id, std::string name, std::string description, DIRECTION types,
+       DIRECTION types1, DIRECTION types2, DIRECTION types3, Item* item);
 
 
   void setRoomID(const int& r);
@@ -30,8 +31,9 @@ public:
   int getNextID(int, DIRECTION);
   Item* getItem();
   void removeItem();
+  void setItem(Item*);
 
-private:
+ private:
   int RoomID;
   std::string roomName;
   std::string description;

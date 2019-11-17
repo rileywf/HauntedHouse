@@ -32,7 +32,6 @@ Character::Character(int id, std::string name, std::string description,
 
 Character::~Character(){}
 
-}
 
 
 void Character::setID(const int& id) {
@@ -87,9 +86,6 @@ void Character::setDef(const int& d) {
   def = d;
 }
 
-int Character::getDef() const {
-  return def;
-}
 
 int Character::getDef() const {
   return this->def;
