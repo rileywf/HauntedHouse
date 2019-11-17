@@ -13,7 +13,7 @@
 
 class Player : public Character {
 public:
-  Player(int id, std::string name, std::string description, int health, int atk, int def, Item item, int roomID);
+  Player(int id, std::string name, std::string description, int health, int atk, int def, Item item);
   void setRoomID(const int& r);
   int getRoomID();
 

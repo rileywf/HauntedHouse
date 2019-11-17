@@ -46,7 +46,6 @@ void Game::run(Player* player, Room* currentRoom, std::vector<Room>& room) {
       } else {
         std::cout << "invalid move" << std::endl;
       }
-      std::cout << theMove;
     } else if (command == "look") {
       std::cout << getMapDetails(room, player->getLocation()) << std::endl;
 
@@ -69,6 +68,7 @@ void Game::run(Player* player, Room* currentRoom, std::vector<Room>& room) {
         isRunning=false;
       }
     }
+      std::cout << std::endl;
     std::cin.clear();
   }
 }
@@ -87,6 +87,7 @@ Player* Game::createPlayer() {
   health = 20;
   atk = 8;
   def = 4;
+  return new Player(id, name, description, health, atk, def, inventory);
 }
 
 Enemy* Game::createEnemy(int id, std::string name, std::string description,
@@ -127,19 +128,19 @@ void Game::battle(Player& a, Enemy& b) {
 }
 
 void Game::loadMap(std::vector<Room>& room) {
-  room.push_back(Room(0, "lobby", "the Lobby", NOEXIT, SOUTH, EAST, WEST, nullptr));
-  room.push_back(Room(1, "Room1", "Room1", NOEXIT, NOEXIT, EAST, NOEXIT, nullptr));
-  room.push_back(Room(2, "Room2", "Room2", NOEXIT, SOUTH, NOEXIT, WEST, nullptr));
-  room.push_back(Room(3, "Room3", "Room3", NOEXIT, SOUTH, EAST, NOEXIT, nullptr));
+  room.push_back(Room(0, "Lobby", "the Lobby", NOEXIT, SOUTH, EAST, WEST, nullptr));
+  room.push_back(Room(1, "Closet", "it's a closet", NOEXIT, NOEXIT, EAST, NOEXIT, nullptr));
+  room.push_back(Room(2, "Living Room", "Looks like a living room", NOEXIT, SOUTH, NOEXIT, WEST, nullptr));
+  room.push_back(Room(3, "", "Room3", NOEXIT, SOUTH, EAST, NOEXIT, nullptr));
   room.push_back(Room(4, "Room4", "Room4", NOEXIT, SOUTH, NOEXIT, WEST, nullptr));
-  room.push_back(Room(5, "Room5", "Room5", NOEXIT, SOUTH, EAST, NOEXIT, nullptr));
-  room.push_back(Room(6, "Room6", "Room6", NORTH, SOUTH, NOEXIT, WEST, nullptr));
+  room.push_back(Room(5, "Kitchen", "The Kitchen", NOEXIT, SOUTH, EAST, NOEXIT, nullptr));
+  room.push_back(Room(6, "north dining hall", "It's a big dining hall", NORTH, SOUTH, NOEXIT, WEST, nullptr));
   room.push_back(Room(7, "Room7", "Room7", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
   room.push_back(Room(8, "Room8", "Room8", NORTH, NOEXIT, NOEXIT, WEST, nullptr));
   room.push_back(Room(9, "Room9", "Room9", NORTH, SOUTH, NOEXIT, NOEXIT, nullptr));
-  room.push_back(Room(9, "Room10", "Room10", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
-  room.push_back(Room(9, "Room11", "Room11", NORTH, NOEXIT, EAST, WEST, nullptr));
-  room.push_back(Room(9, "Room12", "Room12", NOEXIT, NOEXIT, EAST, WEST, nullptr));
-  room.push_back(Room(9, "Room13", "Room13", NOEXIT, NOEXIT, NOEXIT, WEST, nullptr));
-  room.push_back(Room(9, "Room14", "Room14", NORTH, NOEXIT, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(10, "room 10", "Room10", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
+  room.push_back(Room(11, "south dinging hall", "It's a bib dining hall", NORTH, NOEXIT, EAST, WEST, nullptr));
+  room.push_back(Room(12, "Hallway", "long hallway", NOEXIT, NOEXIT, EAST, WEST, nullptr));
+  room.push_back(Room(13, "Bedroom", "You're in a bedroom", NOEXIT, NOEXIT, NOEXIT, WEST, nullptr));
+  room.push_back(Room(14, "room 14", "Room14", NORTH, NOEXIT, NOEXIT, NOEXIT, nullptr));
 }
