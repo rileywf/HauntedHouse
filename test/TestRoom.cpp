@@ -5,12 +5,25 @@
 
 #include "gtest/gtest.h"
 #include "Room.h"
+#include "Item.h"
 
 TEST(TestRoom, roomIDTest) {
 Item* item = nullptr;
 Room r (1, "The Room", "I don't care anymore", NORTH, NOEXIT, SOUTH, WEST, item);
 EXPECT_EQ(1, r.getRoomID());
 EXPECT_THROW(r.setRoomID(56), room_out_of_range_error);
+EXPECT_NO_THROW(r.setRoomID(15));
+EXPECT_NO_THROW(r.setRoomID(5));
+EXPECT_EQ(5, r.getRoomID());
+}
+
+TEST(TestRoom, nameTest) {
+Item i (5, "Flashlight", "It lights the way", 1);
+Item* item = &i;
+Room r(10, "The Billard Room", "It was Colonel Mustard with Rope", NOEXIT, EAST, SOUTH, NOEXIT, item);
+EXPECT_EQ("The Billard Room", r.getRoomName());
+r.setRoomName("The Fantastical and Whimsical Ballroom");
+EXPECT_EQ("The Fantastical and Whimsical Ballroom", r.getRoomName());
 }
 
 
