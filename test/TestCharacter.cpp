@@ -53,7 +53,8 @@ TEST(TestCharacter, idTest) {
 }
 
 TEST(TestCharacter, descriptionTest) {
-  Character c(45, "Malfunctioning Robot", "Did you try turning it off and on?", 78, 12, 45);
+  Character c(45, "Malfunctioning Robot", "Did you try turning it off and on?",
+              78, 12, 45);
   EXPECT_EQ("Did you try turning it off and on?", c.getDescription());
   c.setDescription("Shouldn't have upgraded to Windows 10");
   EXPECT_EQ("Shouldn't have upgraded to Windows 10", c.getDescription());
