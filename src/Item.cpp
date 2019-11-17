@@ -1,6 +1,12 @@
-
+/*
+* CPSC 2720 Fall 2019
+* Copyright 2019 Riley Weasel Fat <riley.weaselfat@uleth.ca>
+*/
 #include "Item.h"
 #include <string>
+Item::~Item() {
+
+}
 
 Item::Item(int id, std::string name, std::string description, int itemHasUse) :
   InteractableObject(id, name, description) {
