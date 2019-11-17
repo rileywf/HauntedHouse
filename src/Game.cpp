@@ -80,7 +80,6 @@ Player* Game::createPlayer() {
   std::string name;
   std::string description;
   Item inventory(0, "car keys", "a pair of keys", 1);
-
   std::cout << "Enter a name: ";
   std::cin >> name;
   description = "The player named " + name;
@@ -118,7 +117,6 @@ void Game::battle(Player& a, Enemy& b) {
     a.setHP(attackResult);
     std::cout << b.getName() << " attacks you and your health is now " << a.getHP()
               << std::endl;
-
     if (a.getHP() == 0) {
       break;
     }

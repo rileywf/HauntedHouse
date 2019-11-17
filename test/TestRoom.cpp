@@ -3,9 +3,9 @@
 * Copyright 2019 Riley Weasel Fat <riley.weaselfat@uleth.ca>
 */
 
-#include "gtest/gtest.h"
 #include "Room.h"
 #include "Item.h"
+#include "gtest/gtest.h"
 
 TEST(TestRoom, roomIDTest) {
   Item* item = nullptr;

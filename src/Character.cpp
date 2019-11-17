@@ -94,9 +94,7 @@ void Character::storeItem(const Item& item) {
 }
 
 void Character::removeItem(const Item& item) {
-/*  auto it = std::find_if(this->inventory.begin(), this->inventory.end(),
-                         [&](const Item& myitem){return myitem.id == item.id;});*/
-                         ///TODO IMPLEMENT ME
+  throw needs_implementation("removeItem() not implemented");
 }
 
 std::string Character::showInventory() {
