@@ -32,7 +32,6 @@ class Room {
   void setItem(Item*);
   Item* getItem();
   void removeItem();
-  void setItem(Item*);
 
  private:
   int RoomID;

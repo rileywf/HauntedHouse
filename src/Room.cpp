@@ -57,13 +57,6 @@ std::string& Room::getRoomDescription() {
   return this->description;
 }
 
-Item* Room::getItem() {
-  return this->item;
-}
-void Room::setItem(Item* item) {
-  this->item = item;
-}
-
 std::string Room::getDirections() {
   std::string dirs;
   dirs += "[";
