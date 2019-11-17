@@ -16,7 +16,6 @@ class Character {
              int health, int atk, int def, Item item);
   Character(int id, std::string name, std::string description,
              int health, int atk, int def);
-
   ~Character();
   void setID(const int& id);
   int getID() const;
