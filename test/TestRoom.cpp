@@ -9,7 +9,7 @@
 
 TEST(TestRoom, roomIDTest) {
   Item* item = nullptr;
-  Room r (1, "The Room", "I don't care anymore", NORTH, NOEXIT, SOUTH, WEST,
+  Room r(1, "The Room", "I don't care anymore", NORTH, NOEXIT, SOUTH, WEST,
           item);
   EXPECT_EQ(1, r.getRoomID());
   EXPECT_THROW(r.setRoomID(56), room_out_of_range_error);
@@ -19,26 +19,27 @@ TEST(TestRoom, roomIDTest) {
 }
 
 TEST(TestRoom, nameTest) {
-  Item i (5, "Flashlight", "It lights the way", 1);
+  Item i(5, "Flashlight", "It lights the way", 1);
   Item* item = &i;
-  Room r(10, "The Billard Room", "It was Colonel Mustard with Rope", NOEXIT, EAST,
-         SOUTH, NOEXIT, item);
+  Room r(10, "The Billard Room", "It was Colonel Mustard with Rope",
+          NOEXIT, EAST, SOUTH, NOEXIT, item);
   EXPECT_EQ("The Billard Room", r.getRoomName());
   r.setRoomName("The Fantastical and Whimsical Ballroom");
   EXPECT_EQ("The Fantastical and Whimsical Ballroom", r.getRoomName());
 }
 
 TEST(TestRoom, descriptionTest) {
-  Item i (14, "Car Keys", "You knew you had forgotten them somewhere", 0);
+  Item i(14, "Car Keys", "You knew you had forgotten them somewhere", 0);
   Item* item = &i;
-  Room r(4, "The Garage", "Could use a cleaning", NORTH, EAST, SOUTH, WEST, item);
+  Room r(4, "The Garage", "Could use a cleaning",
+         NORTH, EAST, SOUTH, WEST, item);
   EXPECT_EQ("Could use a cleaning", r.getRoomDescription());
   r.setRoomDescription("All clean and tidy");
   EXPECT_EQ("All clean and tidy", r.getRoomDescription());
 }
 
 TEST(TestRoom, directionTest) {
-  Item i (2, "Stick of Gum", "Always need fresh breath", 1);
+  Item i(2, "Stick of Gum", "Always need fresh breath", 1);
   Item* item = &i;
   Room r(10, "The Kitchen", "Looks like it hasn't been used in awhile", NORTH,
          WEST, NOEXIT, NOEXIT, item);
@@ -51,7 +52,7 @@ TEST(TestRoom, nextIDTest) {
   DIRECTION d = SOUTH;
   EXPECT_EQ(6, r.getNextID(id, d));
   d = WEST;
-  EXPECT_EQ(1, r.getNextID(id,d));
+  EXPECT_EQ(1, r.getNextID(id, d));
 }
 
 

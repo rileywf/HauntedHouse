@@ -15,8 +15,7 @@ class Enemy : public Character {
  public:
   Enemy(int id, std::string name, std::string description, int health, int atk,
         int def);
-
- // std::string getDialogue(std::map<std::string, int>);
+  std::string getDialogue(std::map<std::string, int>);
 };
 
 #endif  // INCLUDE_ENEMY_H_

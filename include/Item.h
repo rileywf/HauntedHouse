@@ -9,15 +9,12 @@
 #include "InteractableObject.h"
 #include <string>
 class Item : InteractableObject {
-public:
+ public:
   Item(int id, std::string name, std::string description, int itemHasUse);
-
   virtual ~Item() {}
-
   void setItemUse(const int& m);
   std::string getItemName();
-
-private:
+ private:
   int itemUse;
 };
-#endif // INCLUDES_ITEM_H_
+#endif   // INCLUDE_ITEM_H_

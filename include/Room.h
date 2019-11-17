@@ -22,7 +22,7 @@ class Room {
   void setRoomID(const int& r);
   void setRoomName(const std::string& n);
   void setRoomDescription(const std::string& d);
-  void setDirections(DIRECTION& t);
+  void setDirections(DIRECTION&);
 
   int& getRoomID();
   std::string& getRoomName();
