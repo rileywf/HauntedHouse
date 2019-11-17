@@ -53,6 +53,12 @@ TEST(TestRoom, nextIDTest) {
   EXPECT_EQ(6, r.getNextID(id, d));
   d = WEST;
   EXPECT_EQ(1, r.getNextID(id, d));
+  d = EAST;
+  EXPECT_EQ(2, r.getNextID(id, d));
+  id = 1;
+  EXPECT_EQ(0, r.getNextID(id, d));
+  id = 2;
+  EXPECT_EQ(0, r.getNextID(id, d));
 }
 
 
