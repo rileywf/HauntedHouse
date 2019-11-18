@@ -24,6 +24,7 @@ class Game {
   void battle(Player&, Enemy&);
   void loadMap(std::vector<Room>&);
   void pickUpItem(Player*, std::vector<Room>&);
+  void printDialogue(int text);
 };
 
 #endif  // INCLUDE_GAME_H_
