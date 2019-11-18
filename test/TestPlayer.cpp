@@ -6,21 +6,10 @@
 #include <string>
 #include "gtest/gtest.h"
 #include "Enemy.h"
-/*
-TEST(TestPlayer, ItemTest) {
-  Player a("Guybrush Twerpwood");
-  a.addItem("Toothbrush");
-  a.addItem("Teddy Bear");
-  a.addItem("Key");
-  EXPECT_EQ(1, a.getItem("Teddy Bear"));
-  EXPECT_EQ(0, a.getItem("Screwdriver"));
-  a.removeItem("Key");
-  EXPECT_EQ(0, a.getItem("Key"));
-}
+#include "Item.h"
 
-TEST(TestPlayer, AttackEnemyTest) {
-  Enemy a("Werewolf");
-  Player hero;
-  hero.setAtk(25);
-  EXPECT_EQ(5, hero.attackEnemy(a));
-}*/
+TEST(TestPlayer, roomIDTest) {
+  Item i(1, "Flashlight", "Its almost out of power", 0);
+  Player a(0, "Hero", "I need a", 10, 10, 10, i);
+  EXPECT_EQ(0, a.getRoomID());
+}

@@ -59,9 +59,15 @@ std::string Character::getDescription() const {
 }
 
 void Character::setHP(const int& h) {
-  if (h < 0 || h > 100)
-    throw illegal_stat_error("HP can only be between 0 and 100");
-  hp = h;
+  if (h < 0 || h > 100) {
+    if(h <= 0) {
+      hp = 0;
+    } else if(h > 100) {
+      throw illegal_stat_error("HP cannot be greater than 100");
+    }
+  } else {
+    hp = h;
+  }
 }
 
 int Character::getHP() const {

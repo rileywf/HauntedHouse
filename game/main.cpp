@@ -23,7 +23,10 @@ int main(void) {
   game.printDialogue(6);
   std::cin.get();
 
-  Player* player =  game.createPlayer();
+  std::string name;
+  std::cout << "Enter a name: ";
+  std::cin >> name;
+  Player* player =  game.createPlayer(name);
   std::vector<Room> room;
   Item item;
   game.loadMap(room);

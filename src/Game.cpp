@@ -18,7 +18,7 @@ void Game::run(Player* player, std::vector<Room>& room) {
   std::string input;
   std::string command;
 
-  while (isRunning == true) {
+  while (isRunning == true && player->getHP() >= 0) {
     std::cout << "Enter a command: ";
     std::cin >> command;
     if (command == "create") {
@@ -26,7 +26,8 @@ void Game::run(Player* player, std::vector<Room>& room) {
       std::cin >> input;
       if (input == "yes") {
         delete player;
-        player = createPlayer();
+        std::cin >> input;
+        player = createPlayer(input);
         std::cout << player->getName();
       }
     } else if (command == "inventory") {
@@ -65,7 +66,7 @@ void Game::run(Player* player, std::vector<Room>& room) {
       std::cout << getMapDetails(room, player->getLocation()) << std::endl;
 
     } else if (command == "pickup") {
-      pickUpItem(player, room);
+      pickUpItem();
     } else if (command== "savegame") {
       std::cout << "TODO: needs implementation" << std::endl;
       std::cin.clear();
@@ -90,13 +91,15 @@ void Game::run(Player* player, std::vector<Room>& room) {
   }
 }
 
-Player* Game::createPlayer() {
+Player* Game::createPlayer(std::string name) {
   int id, health, atk, def;
-  std::string name;
   std::string description;
   Item inventory(0, "key", "key for a room, gotten form a npc", 1);
-  std::cout << "Enter a name: ";
-  std::cin >> name;
+
+  if (name == "") {
+    std::cout << "No name was selected, making default name" << std::endl;
+    name = "Joe";
+  }
   description = "The player named " + name;
   id = 0;
   health = 20;
@@ -104,13 +107,12 @@ Player* Game::createPlayer() {
   def = 4;
   return new Player(id, name, description, health, atk, def, inventory);
 }
-NPC* Game::createNPC() {
-
+void Game::createNPC() {
+  throw needs_implementation("createNPC() not implemented");
 }
 
-Enemy* Game::createEnemy(int id, std::string name, std::string description,
-                         int health, int atk, int def) {
-  return new Enemy(id, name, description, health, atk, def);
+void Game::createEnemy() {
+    throw needs_implementation("createEnemy() not implemented");
 }
 
 std::string Game::getMapDetails(std::vector<Room>& rms, int RoomID) {
@@ -128,11 +130,12 @@ void Game::battle(Player& a, Enemy& b) {
   std::cout<<"A battle with a "<<b.getName()<<" has begun!"<<std::endl;
   while (b.getHP() > 0) {
     attackResult = b.getHP() - ( a.getAtk() - b.getDef());
-    b.setHP(attackResult);
+
+      b.setHP(attackResult);
     std::cout << "You attack " << b.getName() << " whose health is now " <<
               b.getHP() << std::endl;
     attackResult = a.getHP() - (b.getAtk() - a.getDef());
-    a.setHP(attackResult);
+      a.setHP(attackResult);
     std::cout << b.getName() << " attacks you and your health is now " << a.getHP()
               << std::endl;
     if (a.getHP() == 0) {
@@ -176,7 +179,7 @@ void Game::loadMap(std::vector<Room>& room) {
 }
 
 
-void Game::pickUpItem(Player* player, std::vector<Room>& room) {
+void Game::pickUpItem() {
   throw needs_implementation("Not implemented yet");
 }
 

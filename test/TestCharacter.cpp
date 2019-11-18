@@ -12,7 +12,7 @@ TEST(TestCharacter, hpTest) {
   Item item(0, "Nothing", "It's Nothing", 0);
   Character c(0, "Cat", "This is a very fluffy cat", 10, 1, 1, item);
   EXPECT_THROW(c.setHP(120), illegal_stat_error);
-  EXPECT_THROW(c.setHP(-100), illegal_stat_error);
+  EXPECT_NO_THROW(c.setHP(-100));
   EXPECT_NO_THROW(c.setHP(75));
   EXPECT_EQ(75, c.getHP());
   EXPECT_NO_THROW(c.setHP(0));
