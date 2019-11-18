@@ -11,7 +11,6 @@
 #include <string>
 class Item : InteractableObject {
  public:
-  Item();
   /**
   * @brief item constructor for item name,
   * description, id and Use

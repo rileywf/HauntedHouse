@@ -127,4 +127,20 @@ TEST(TestRoom, itemTest) {
   EXPECT_EQ(nullptr, r.getItem());
 }
 
+TEST(TestRoom, getStringItem) {
+  Item i(1, "Meep", "mwah", 1);
+  Room r(7, "Game Closet", "Where'd you got all those toys?",
+         NORTH, SOUTH, EAST, WEST, nullptr);
+  Item* item = &i;
+  r.setItem(item);
+  std::string h = r.getStringItem();
+  EXPECT_EQ("Meep", h);
+}
 
+TEST(TestRoom, CheckLock) {
+  Room r(7, "Game Closet", "Where'd you got all those toys?",
+         NORTH, SOUTH, EAST, WEST, nullptr);
+  r.setLock();
+  bool chk = r.CheckLock();
+  EXPECT_EQ(true, chk);
+}
