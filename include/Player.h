@@ -28,7 +28,7 @@ class Player : public Character {
   /**
   * Integer Variable for Room ID
   */
-  int roomID;
+  int roomID = 0;
 };
 
 #endif  // INCLUDE_PLAYER_H_

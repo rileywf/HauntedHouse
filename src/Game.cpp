@@ -12,58 +12,57 @@
 #include "Player.h"
 #include "Character.h"
 
-void Game::run(Player* player, std::vector<Room>& room) {
-  player->setLocation(0);
+void Game::run(Player& player, std::vector<Room>& room) {
+  player.setLocation(0);
   bool isRunning = true;
   std::string input;
   std::string command;
 
-  while (isRunning == true && player->getHP() >= 0) {
+  while (isRunning == true && player.getHP() >= 0) {
     std::cout << "Enter a command: ";
     std::cin >> command;
     if (command == "create") {
       std::cout << "this will reset your game" << std::endl << "continue? ";
       std::cin >> input;
       if (input == "yes") {
-        delete player;
         std::cin >> input;
         player = createPlayer(input);
-        std::cout << player->getName();
+        std::cout << player.getName();
       }
     } else if (command == "inventory") {
-      std::cout << player->showInventory();
+      std::cout << player.showInventory();
     } else if (command == "move") {
       std::cin >> input;
       if (input == "north") {
-        if (player->getLocation() == 0) {
+        if (player.getLocation() == 0) {
           std::cout << "You go home, the mystery is never solved.  GAME OVER\n";
           return;
         }
-        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+        int theMove = room.at(player.getLocation()).getNextID(player.getLocation(),
                       NORTH);
-        player->setLocation(theMove);
+        player.setLocation(theMove);
         std::cout << "You move to " << room.at(theMove).getRoomName();
       } else if (input == "south") {
-        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+        int theMove = room.at(player.getLocation()).getNextID(player.getLocation(),
                       SOUTH);
-        player->setLocation(theMove);
+        player.setLocation(theMove);
         std::cout << "You move to " << room.at(theMove).getRoomName();
       } else if (input == "east") {
-        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+        int theMove = room.at(player.getLocation()).getNextID(player.getLocation(),
                       EAST);
-        player->setLocation(theMove);
+        player.setLocation(theMove);
         std::cout << "You move to " << room.at(theMove).getRoomName();
       } else if (input == "west") {
-        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+        int theMove = room.at(player.getLocation()).getNextID(player.getLocation(),
                       WEST);
-        player->setLocation(theMove);
+        player.setLocation(theMove);
         std::cout << "You move to " << room.at(theMove).getRoomName();
       } else {
         std::cout << "Type in north, south, east, west to move\n"
                   "Enter like -> move enter_Direction_Here" << std::endl;
       }
     } else if (command == "look") {
-      std::cout << getMapDetails(room, player->getLocation()) << std::endl;
+      std::cout << getMapDetails(room, player.getLocation()) << std::endl;
 
     } else if (command == "pickup") {
       pickUpItem();
@@ -91,7 +90,7 @@ void Game::run(Player* player, std::vector<Room>& room) {
   }
 }
 
-Player* Game::createPlayer(std::string name) {
+Player Game::createPlayer(std::string name) {
   int id, health, atk, def;
   std::string description;
   Item inventory(0, "key", "key for a room, gotten form a npc", 1);
@@ -105,7 +104,7 @@ Player* Game::createPlayer(std::string name) {
   health = 20;
   atk = 8;
   def = 4;
-  return new Player(id, name, description, health, atk, def, inventory);
+  return Player(id, name, description, health, atk, def, inventory);
 }
 void Game::createNPC() {
   throw needs_implementation("createNPC() not implemented");
@@ -174,8 +173,6 @@ void Game::loadMap(std::vector<Room>& room) {
   room.push_back(Room(14, "room 14", "Room14", NORTH, NOEXIT, NOEXIT, NOEXIT,
                       nullptr));
   room.at(13).setLock();
-  room.at(12).setItem(new Item(23, "Keys", "keys for a room", 1));
-  room.at(1).setItem(new Item(14, "flashlight", "it's a flashlight", 600));
 }
 
 

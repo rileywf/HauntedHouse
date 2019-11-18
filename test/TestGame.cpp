@@ -31,10 +31,9 @@ TEST(TestGame, GameCreatesPlayer) {
   Player player(0, "Joe", "The player named Joe", 20, 8, 4, inv);
   Game game;
   std::string name = "";
-  Player *newplayer = game.createPlayer(name);
-
-  EXPECT_EQ(player.getName(), newplayer->getName());
-  EXPECT_EQ(player.getDescription(), newplayer->getDescription());
+  Player newplayer = game.createPlayer(name);
+  EXPECT_EQ(player.getName(), newplayer.getName());
+  EXPECT_EQ(player.getDescription(), newplayer.getDescription());
 }
 
 TEST(TestGame, TestBattle) {
@@ -79,6 +78,7 @@ TEST(TestGame, getMapDetails) {
   mp = game.getMapDetails(rms, 0);
   EXPECT_EQ("Room:Lobby\nDescription: the Lobby\nDirections: [south east west]",
              mp);
+
 }
 
 TEST(TestGame, createEnemy) {
