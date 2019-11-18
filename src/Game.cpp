@@ -99,6 +99,9 @@ Player* Game::createPlayer() {
   def = 4;
   return new Player(id, name, description, health, atk, def, inventory);
 }
+NPC* Game::createNPC() {
+
+}
 
 Enemy* Game::createEnemy(int id, std::string name, std::string description,
                          int health, int atk, int def) {

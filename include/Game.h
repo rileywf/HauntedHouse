@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 #include "Player.h"
+#include "NPC.h"
 #include "RoomItem.h"
 #include "Enemy.h"
 #include "Room.h"
@@ -18,6 +19,7 @@ class Game {
   Player* createPlayer();
   Enemy* createEnemy(int, std::string, std::string,
                          int, int, int);
+  NPC* createNPC();
   std::string getMapDetails(std::vector<Room>&, int);
   void battle(Player&, Enemy&);
   void loadMap(std::vector<Room>&);

@@ -29,7 +29,7 @@ class Room {
   std::string getDirections();
   int getNextID(int, DIRECTION);
   void setItem(Item*);
-  Item getItem();
+  Item* getItem();
   std::string getStringItem();
   void removeItem();
 
@@ -45,7 +45,7 @@ class Room {
   std::vector<DIRECTION> direction;
   bool hasEnemy;
   bool isLocked;
-  Item item;
+  Item* item;
   NPC npc;
  // Enemy* enemy;
 };

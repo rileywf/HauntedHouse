@@ -27,12 +27,12 @@ void Room::setItem(Item* ite) {
   this->item = ite;
 }
 
-Item Room::getItem() {
+Item* Room::getItem() {
   return this->item;
 }
 
 std::string Room::getStringItem() {
-  std::string name = this->item.getItemName();
+  std::string name = this->item->getItemName();
   return name;
 }
 
