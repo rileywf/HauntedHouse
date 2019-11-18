@@ -14,8 +14,13 @@
 
 class Game {
  public:
+  /**
+  * @brief runs the entire game
+  * @param Takes a player pointer, and a vector of rooms.
+  */
   void run(Player*, std::vector<Room>&);
-  void movePlayer(std::vector<Room>&, int, int, DIRECTION);
+  /**
+  * @brief Creates 
   Player* createPlayer();
   Enemy* createEnemy(int, std::string, std::string,
                          int, int, int);
