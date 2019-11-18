@@ -19,19 +19,22 @@ class Game {
   * @param \player\room\a a player pointer, and a vector of rooms.
   */
   void run(Player*, std::vector<Room>&);
-  Player* createPlayer(std::string);
-  * @brief Creates the player
-  * @return Returns player pointer
+  /**
+  * @brief creates the player class
+  * @param \string the name of the player
+  * @return a pointer to the player
   */
+  Player* createPlayer(std::string);
+
   /**
   * @brief Creates the Enemy
-  * @return return Enemy pointer
   */
-                     int, int, int);
+  void createEnemy();
   /**
   * @brief Creates NPC
-  * @return Returns NPC pointer
   */
+  void createNPC();
+
   /**
   * @brief Gets the Maps details
   * @param \rms\RoomID a Vector of rooms rms, and RoomID
@@ -57,6 +60,10 @@ class Game {
   * @param \text variable for text
   */
   void printDialogue(int text);
+  /**
+  * @brief Function is used to pick up items
+  */
+  void pickUpItem();
 };
 
 #endif  // INCLUDE_GAME_H_
