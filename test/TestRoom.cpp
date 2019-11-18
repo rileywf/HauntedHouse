@@ -5,6 +5,7 @@
 
 #include "Room.h"
 #include "Item.h"
+#include <string>
 #include "gtest/gtest.h"
 
 TEST(TestRoom, roomIDTest) {
