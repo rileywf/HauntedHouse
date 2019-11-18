@@ -19,8 +19,6 @@ class Game {
   * @param Takes a player pointer, and a vector of rooms.
   */
   void run(Player*, std::vector<Room>&);
-  /**
-  * @brief Creates 
   Player* createPlayer();
   Enemy* createEnemy(int, std::string, std::string,
                          int, int, int);
