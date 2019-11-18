@@ -20,9 +20,9 @@ class Enemy : public Character {
         int def);
   /**
   * @brief Function to get the Dialogue of the Enemy
-  * @param std::map<std::string, int> takes a map to
-  * store string and integer variables for Enemy
-  * @return Returns string variables for Enemy Dialogue
+  * @param  \a std::map< \a std::string, \a int> takes a map to
+  * store  string and integer variables for Enemy
+  * @return Returns \a string variables for Enemy Dialogue
   */
   std::string getDialogue(std::map<std::string, int>);
 };
