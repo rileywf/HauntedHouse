@@ -11,6 +11,7 @@
 #include <string>
 class Item : InteractableObject {
  public:
+  Item();
   /**
   * @brief item constructor for item name,
   * description, id and Use
@@ -27,6 +28,7 @@ class Item : InteractableObject {
   */
   void setItemUse(const int& m);
   std::string getItemName();
+  std::string getDescription();
  private:
   /**
   * integer for itemUse

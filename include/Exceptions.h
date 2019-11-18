@@ -77,4 +77,11 @@ class needs_implementation: public std::runtime_error {
     std::runtime_error(errMessage) {
   }
 };
+
+class room_error: public std::runtime_error {
+public:
+  explicit room_error(const char* errMessage) :
+    std::runtime_error(errMessage) {
+    }
+};
 #endif  // INCLUDE_EXCEPTIONS_H_

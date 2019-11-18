@@ -4,13 +4,17 @@
 */
 #include "Item.h"
 #include <string>
-Item::~Item() {
 
+Item::Item() {
 }
 
 Item::Item(int id, std::string name, std::string description, int itemHasUse) :
   InteractableObject(id, name, description) {
   setItemUse(itemHasUse);
+}
+
+Item::~Item() {
+
 }
 
 void Item::setItemUse(const int& m) {
@@ -20,3 +24,6 @@ void Item::setItemUse(const int& m) {
  std::string Item::getItemName() {
   return this->getInteractableObjectName();
  }
+std::string Item::getDescription() {
+  return this->getInteractableObjectDescription();
+}

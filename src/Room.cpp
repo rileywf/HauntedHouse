@@ -5,6 +5,8 @@
 */
 
 #include "Room.h"
+#include "Exceptions.h"
+#include "Item.h"
 #include <algorithm>
 #include <vector>
 #include <iostream>
@@ -21,15 +23,21 @@ Room::Room(int id, std::string name, std::string description, DIRECTION types,
   setItem(item);
 }
 
-void Room::setItem(Item* item) {
-  this->item = item;
+void Room::setItem(Item* ite) {
+  this->item = ite;
 }
 
-Item* Room::getItem() {
+Item Room::getItem() {
   return this->item;
 }
+
+std::string Room::getStringItem() {
+  std::string name = this->item.getItemName();
+  return name;
+}
+
 void Room::removeItem() {
-  this->item = nullptr;
+
 }
 void Room::setRoomID(const int& r) {
   if (r < 0 || r > 15)
@@ -84,7 +92,7 @@ int Room::getNextID (int roomID, DIRECTION types) {
       return 6;
     else if (types == WEST)
       return 1;
-    else if(types == EAST) {
+    else if (types == EAST) {
       return 2;
     }
   } else if (roomID == 1) {
@@ -130,7 +138,14 @@ int Room::getNextID (int roomID, DIRECTION types) {
     if (types == NORTH)
       return 4;
     else
-      return 14;
+    if(types == SOUTH) {
+      if(this->CheckLock() == true) {
+        std::cout << "The Room is locked!";
+        return 9;
+      } else {
+        return 14;
+      }
+    }
   } else if (roomID == 10) {
     if (types == NORTH)
       return 5;
@@ -140,7 +155,7 @@ int Room::getNextID (int roomID, DIRECTION types) {
     if (types == NORTH)
       return 6;
     else if (types == EAST)
-      return 13;
+      return 12;
     else
       return 10;
   } else if (roomID == 12) {
@@ -150,9 +165,18 @@ int Room::getNextID (int roomID, DIRECTION types) {
       return 11;
   } else if (roomID == 13) {
     return 12;
-  } else if(roomID == 14) {
-    return 9;
-  }
+  } else if (roomID == 14) {
+      return 9;
+    } else {
+      throw room_error("Something happened that shouldn't have happened!!");
+    }
   return 0;
 }
 
+void Room::setLock() {
+  this->isLocked = true;
+}
+
+bool Room::CheckLock() {
+  return this->isLocked;
+}

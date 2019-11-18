@@ -4,6 +4,8 @@
 */
 #include "InteractableObject.h"
 #include <iostream>
+InteractableObject::InteractableObject() {}
+
 InteractableObject::InteractableObject(int objectId, std::string objectName,
                                        std::string objectDescription) {
   setInteractableObjectID(objectId);

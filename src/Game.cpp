@@ -11,7 +11,7 @@
 #include "Player.h"
 #include "Character.h"
 
-void Game::run(Player* player, Room* currentRoom, std::vector<Room>& room) {
+void Game::run(Player* player, std::vector<Room>& room) {
   player->setLocation(0);
   bool isRunning = true;
   std::string input;
@@ -31,28 +31,36 @@ void Game::run(Player* player, Room* currentRoom, std::vector<Room>& room) {
     } else if (command == "inventory") {
       std::cout << player->showInventory();
     } else if (command == "move") {
-      std::cout << "Move to? (north, south, east, west): ";
       std::cin >> input;
       if (input == "north") {
-          int theMove = room.at(player->getLocation()).getNextID(player->getLocation(), NORTH);
-          player->setLocation(theMove);
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+                      NORTH);
+        player->setLocation(theMove);
+        std::cout << "You move to " << room.at(theMove).getRoomName();
       } else if (input == "south") {
-        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(), SOUTH);
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+                      SOUTH);
         player->setLocation(theMove);
+        std::cout << "You move to " << room.at(theMove).getRoomName();
       } else if (input == "east") {
-        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(), EAST);
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+                      EAST);
         player->setLocation(theMove);
+        std::cout << "You move to " << room.at(theMove).getRoomName();
       } else if (input == "west") {
-        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(), WEST);
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+                      WEST);
         player->setLocation(theMove);
+        std::cout << "You move to " << room.at(theMove).getRoomName();
       } else {
-        std::cout << "invalid move" << std::endl;
+        std::cout << "Type in north, south, east, west to move\n"
+                  "Enter like -> move enter_Direction_Here" << std::endl;
       }
     } else if (command == "look") {
       std::cout << getMapDetails(room, player->getLocation()) << std::endl;
 
     } else if (command == "pickup") {
-
+      pickUpItem(player, room);
     } else if (command== "savegame") {
       std::cout << "TODO: needs implementation" << std::endl;
       std::cin.clear();
@@ -66,11 +74,13 @@ void Game::run(Player* player, Room* currentRoom, std::vector<Room>& room) {
     } else if (command == "exit") {
       std::cout << "Would you like to end the game?(yes or no)";
       std::cin >> input;
-      if (input=="yes") {
+      if (input=="yes" || input == "y") {
         isRunning=false;
       }
+    } else {
+      std::cout << "invalid command";
     }
-      std::cout << std::endl;
+    std::cout << std::endl;
     std::cin.clear();
   }
 }
@@ -102,6 +112,10 @@ std::string Game::getMapDetails(std::vector<Room>& rms, int RoomID) {
   stuff += "Description: " +rms.at(RoomID).getRoomDescription();
   stuff += "\n";
   stuff += "Directions: " + rms.at(RoomID).getDirections();
+  if(rms.at(RoomID).getStringItem() != "") {
+    stuff += "\n";
+    stuff += "You see " + rms.at(RoomID).getStringItem();
+  }
   return stuff;
 }
 
@@ -124,19 +138,43 @@ void Game::battle(Player& a, Enemy& b) {
 }
 
 void Game::loadMap(std::vector<Room>& room) {
-  room.push_back(Room(0, "Lobby", "the Lobby", NOEXIT, SOUTH, EAST, WEST, nullptr));
-  room.push_back(Room(1, "Closet", "it's a closet", NOEXIT, NOEXIT, EAST, NOEXIT, nullptr));
-  room.push_back(Room(2, "Living Room", "Looks like a living room", NOEXIT, SOUTH, NOEXIT, WEST, nullptr));
-  room.push_back(Room(3, "", "Room3", NOEXIT, SOUTH, EAST, NOEXIT, nullptr));
+
+  room.push_back(Room(0, "Lobby", "the Lobby", NOEXIT, SOUTH, EAST, WEST,
+                      nullptr));
+  room.push_back(Room(1, "Closet", "it's a closet", NOEXIT, NOEXIT, EAST, NOEXIT,
+                      nullptr));
+  room.push_back(Room(2, "Living Room", "Looks like a living room", NOEXIT, SOUTH,
+                      NOEXIT, WEST, nullptr));
+  room.push_back(Room(3, "Room 3", "Room3", NOEXIT, SOUTH, EAST, NOEXIT,
+                      nullptr));
   room.push_back(Room(4, "Room4", "Room4", NOEXIT, SOUTH, NOEXIT, WEST, nullptr));
-  room.push_back(Room(5, "Kitchen", "The Kitchen", NOEXIT, SOUTH, EAST, NOEXIT, nullptr));
-  room.push_back(Room(6, "north dining hall", "It's a big dining hall", NORTH, SOUTH, NOEXIT, WEST, nullptr));
+  room.push_back(Room(5, "Kitchen", "The Kitchen", NOEXIT, SOUTH, EAST, NOEXIT,
+                      nullptr));
+  room.push_back(Room(6, "north dining hall", "It's a big dining hall", NORTH,
+                      SOUTH, NOEXIT, WEST, nullptr));
   room.push_back(Room(7, "Room7", "Room7", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
   room.push_back(Room(8, "Room8", "Room8", NORTH, NOEXIT, NOEXIT, WEST, nullptr));
-  room.push_back(Room(9, "Room9", "Room9", NORTH, SOUTH, NOEXIT, NOEXIT, nullptr));
-  room.push_back(Room(10, "room 10", "Room10", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
-  room.push_back(Room(11, "south dinging hall", "It's a bib dining hall", NORTH, NOEXIT, EAST, WEST, nullptr));
-  room.push_back(Room(12, "Hallway", "long hallway", NOEXIT, NOEXIT, EAST, WEST, nullptr));
-  room.push_back(Room(13, "Bedroom", "You're in a bedroom", NOEXIT, NOEXIT, NOEXIT, WEST, nullptr));
-  room.push_back(Room(14, "room 14", "Room14", NORTH, NOEXIT, NOEXIT, NOEXIT, nullptr));
+  room.push_back(Room(9, "Room9", "Room9", NORTH, SOUTH, NOEXIT, NOEXIT,
+                      nullptr));
+  room.push_back(Room(10, "room 10", "Room10", NORTH, NOEXIT, EAST, NOEXIT,
+                      nullptr));
+  room.push_back(Room(11, "south dinging hall", "It's a bib dining hall", NORTH,
+                      NOEXIT, EAST, WEST, nullptr));
+  room.push_back(Room(12, "Hallway", "long hallway", NOEXIT, NOEXIT, EAST, WEST,
+                      nullptr));
+  room.push_back(Room(13, "Bedroom", "You're in a bedroom", NOEXIT, NOEXIT,
+                      NOEXIT, WEST, nullptr));
+  room.push_back(Room(14, "room 14", "Room14", NORTH, NOEXIT, NOEXIT, NOEXIT,
+                      nullptr));
+  room.at(13).setLock();
+  room.at(12).setItem(new Item(23, "Keys", "keys for a room", 1));
+  room.at(1).setItem(new Item(14, "flashlight", "it's a flashlight", 600));
+}
+
+
+void Game::pickUpItem(Player* player, std::vector<Room>& room) {
+  if(player->getLocation() == 1) {
+  player->storeItem(room.at(1).getItem());
+  room.at(1).removeItem();
+  }
 }

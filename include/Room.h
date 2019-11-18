@@ -8,6 +8,8 @@
 
 #include "InteractableObject.h"
 #include "Directions.h"
+#include "NPC.h"
+#include "Enemy.h"
 #include "Item.h"
 #include "Exceptions.h"
 #include <string>
@@ -15,23 +17,26 @@
 
 class Room {
  public:
-  Room(int id, std::string name, std::string description, DIRECTION types,
-       DIRECTION types1, DIRECTION types2, DIRECTION types3, Item* item);
-
-
+  Room(int, std::string, std::string, DIRECTION,
+       DIRECTION, DIRECTION, DIRECTION, Item*);
   void setRoomID(const int& r);
   void setRoomName(const std::string& n);
   void setRoomDescription(const std::string& d);
   void setDirections(DIRECTION&);
-
   int& getRoomID();
   std::string& getRoomName();
   std::string& getRoomDescription();
   std::string getDirections();
   int getNextID(int, DIRECTION);
   void setItem(Item*);
-  Item* getItem();
+  Item getItem();
+  std::string getStringItem();
   void removeItem();
+
+  void setLock(); //Inital room setup and lock the door
+  bool CheckLock(); // RoomID input
+
+  void setNPC(NPC*);
 
  private:
   int RoomID;
@@ -39,7 +44,10 @@ class Room {
   std::string description;
   std::vector<DIRECTION> direction;
   bool hasEnemy;
-  Item* item;
+  bool isLocked;
+  Item item;
+  NPC npc;
+ // Enemy* enemy;
 };
 
 #endif  // INCLUDE_ROOM_H_

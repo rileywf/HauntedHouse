@@ -89,7 +89,7 @@ int Character::getDef() const {
   return this->def;
 }
 
-void Character::storeItem(const Item& item) {
+void Character::storeItem(Item item) {
   this->inventory.push_back(item);
 }
 
@@ -101,7 +101,7 @@ std::string Character::showInventory() {
   std::string invn;
   if(!this->inventory.empty()) {
 
-    for(int i=0; i<inventory.size(); i++) {
+    for(unsigned int i=0; i<inventory.size(); i++) {
       invn += inventory[i].getItemName();
       invn += "\n";
     }
