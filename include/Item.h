@@ -29,10 +29,12 @@ class Item : InteractableObject {
   void setItemUse(const int& m);
   std::string getItemName();
   std::string getDescription();
+
  private:
   /**
-  * integer for itemUse
+  * @brief integer for itemUse
   */
   int itemUse;
 };
+
 #endif   // INCLUDE_ITEM_H_

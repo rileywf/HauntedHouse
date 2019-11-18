@@ -10,7 +10,7 @@
 
 class InteractableObject {
  public:
-   InteractableObject();
+  InteractableObject();
   /**
   * @brief InteractableObject constructor for item name,
   * description and Id

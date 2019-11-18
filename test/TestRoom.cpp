@@ -114,7 +114,6 @@ TEST(TestRoom, nextIDTest) {
   EXPECT_EQ(9, r.getNextID(id, d));
   id = 15;
   EXPECT_THROW(r.getNextID(id, d), room_error);
-
 }
 
 TEST(TestRoom, itemTest) {

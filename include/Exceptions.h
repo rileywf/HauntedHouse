@@ -79,7 +79,7 @@ class needs_implementation: public std::runtime_error {
 };
 
 class room_error: public std::runtime_error {
-public:
+ public:
   explicit room_error(const char* errMessage) :
     std::runtime_error(errMessage) {
     }
