@@ -29,7 +29,7 @@ class Player : public Character {
   * @return Returns an Integer variable for Room ID
   */
   int getRoomID();
-private:
+ private:
   /**
   * Integer Variable for Room ID
   */
