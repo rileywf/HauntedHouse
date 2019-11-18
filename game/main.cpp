@@ -37,6 +37,7 @@ int main(void) {
   std::cout << "small desk by the right side of the entrance with a few trinkets and a vase\n";
   std::cout << "containing dried flowers that look like they'll turn to dust at the softest\n";
   std::cout << "touch.\n";
+  std::cout << "The front door you entered from is behind you to the NORTH";
   std::cout << "press enter to continue...\n";
   std::cin.get();
 

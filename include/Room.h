@@ -32,6 +32,7 @@ class Room {
   Item* getItem();
   std::string getStringItem();
   void removeItem();
+  void printDialogue(int);
 
   void setLock();
   bool CheckLock();
