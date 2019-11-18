@@ -91,7 +91,7 @@ TEST(TestRoom, nextIDTest) {
   d = WEST;
   EXPECT_EQ(7, r.getNextID(id, d));
   id = 9;
-  EXPECT_EQ(14, r.getNextID(id, d));
+  EXPECT_EQ(0, r.getNextID(id, d));
   d = NORTH;
   EXPECT_EQ(4, r.getNextID(id, d));
   id = 10;
@@ -103,7 +103,7 @@ TEST(TestRoom, nextIDTest) {
   d = NORTH;
   EXPECT_EQ(6, r.getNextID(id, d));
   d = EAST;
-  EXPECT_EQ(13, r.getNextID(id, d));
+  EXPECT_EQ(12, r.getNextID(id, d));
   id = 12;
   EXPECT_EQ(13, r.getNextID(id, d));
   d = WEST;
@@ -113,7 +113,8 @@ TEST(TestRoom, nextIDTest) {
   id = 14;
   EXPECT_EQ(9, r.getNextID(id, d));
   id = 15;
-  EXPECT_EQ(0, r.getNextID(id, d));
+  EXPECT_THROW(r.getNextID(id, d), room_error);
+
 }
 
 TEST(TestRoom, itemTest) {

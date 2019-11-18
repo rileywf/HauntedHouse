@@ -50,7 +50,6 @@ std::string Character::getName() const {
   return this->name;
 }
 
-
 void Character::setDescription(const std::string& d) {
   this->description = d;
 }
@@ -89,7 +88,7 @@ int Character::getDef() const {
   return this->def;
 }
 
-void Character::storeItem(Item item) {
+void Character::storeItem(const Item& item) {
   this->inventory.push_back(item);
 }
 

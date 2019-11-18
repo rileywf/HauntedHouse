@@ -37,7 +37,7 @@ std::string Room::getStringItem() {
 }
 
 void Room::removeItem() {
-
+  this->item = nullptr;
 }
 void Room::setRoomID(const int& r) {
   if (r < 0 || r > 15)
@@ -140,7 +140,14 @@ int Room::getNextID (int roomID, DIRECTION types) {
     else
     if(types == SOUTH) {
       if(this->CheckLock() == true) {
-        std::cout << "The Room is locked!";
+        std::string input;
+        std::cout << "The Room is locked!" << std::endl;
+        std::cout << "Want to try your using your key?(yes or no): ";
+        std::cin >> input;
+        if(input == "yes" || input == "y") {
+            this->CheckLock() == false;
+            return 14;
+        }
         return 9;
       } else {
         return 14;
