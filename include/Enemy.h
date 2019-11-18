@@ -13,8 +13,17 @@
 
 class Enemy : public Character {
  public:
+  /**
+  * @brief Constructor for Enemy class
+  */
   Enemy(int id, std::string name, std::string description, int health, int atk,
         int def);
+  /**
+  * @brief Function to get the Dialogue of the Enemy
+  * @param std::map<std::string, int> takes a map to
+  * store string and integer variables for Enemy
+  * @return Returns string variables for Enemy Dialogue
+  */
   std::string getDialogue(std::map<std::string, int>);
 };
 
