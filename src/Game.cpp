@@ -5,6 +5,7 @@
 #include <vector>
 #include <string>
 #include <iostream>
+#include <fstream>
 #include "Game.h"
 #include "Room.h"
 #include "Item.h"
@@ -180,4 +181,52 @@ void Game::loadMap(std::vector<Room>& room) {
 
 void Game::pickUpItem() {
   throw needs_implementation("Not implemented yet");
+}
+
+void Game::printDialogue(int file) {
+  std::ifstream text;
+  std::string output;
+  switch (file) {
+  case 1:
+    text.open("dialogue/start1.txt");
+    while (std::getline (text, output))
+      std::cout<<output<<std::endl;
+    text.close();
+    break;
+  case 2:
+    text.open("dialogue/start2.txt");
+    while (std::getline (text, output))
+      std::cout<<output<<std::endl;
+    text.close();
+    break;
+  case 3:
+    text.open("dialogue/start3.txt");
+    while (std::getline (text, output))
+      std::cout<<output<<std::endl;
+    text.close();
+    break;
+  case 4:
+    text.open("dialogue/start4.txt");
+    while (std::getline (text, output))
+      std::cout<<output<<std::endl;
+    text.close();
+    break;
+  case 5:
+    text.open("dialogue/start5.txt");
+    while (std::getline (text, output))
+      std::cout<<output<<std::endl;
+    text.close();
+    break;
+  case 6:
+    text.open("dialogue/start6.txt");
+    while (std::getline (text, output))
+      std::cout<<output<<std::endl;
+    text.close();
+    break;
+  default:
+    text.open("dialogue/test.txt");
+    while (std::getline (text, output))
+      std::cout<<output<<std::endl;
+    text.close();
+  }
 }

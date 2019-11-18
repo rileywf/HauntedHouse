@@ -8,8 +8,10 @@
 #include "Exceptions.h"
 #include "Item.h"
 #include <algorithm>
+#include <string>
 #include <vector>
 #include <iostream>
+#include <fstream>
 
 Room::Room(int id, std::string name, std::string description, DIRECTION types,
            DIRECTION types1, DIRECTION types2, DIRECTION types3, Item* item) {
@@ -187,3 +189,4 @@ void Room::setLock() {
 bool Room::CheckLock() {
   return this->isLocked;
 }
+

@@ -14,6 +14,10 @@
 
 class Game {
  public:
+  /**
+  * @brief runs the entire game
+  * @param Takes a player pointer, and a vector of rooms.
+  */
   void run(Player*, std::vector<Room>&);
   Player* createPlayer(std::string);
   void createEnemy();
@@ -22,6 +26,7 @@ class Game {
   void battle(Player&, Enemy&);
   void loadMap(std::vector<Room>&);
   void pickUpItem();
+  void printDialogue(int text);
 };
 
 #endif  // INCLUDE_GAME_H_
