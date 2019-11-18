@@ -89,7 +89,7 @@ Player* Game::createPlayer() {
   int id, health, atk, def;
   std::string name;
   std::string description;
-  Item inventory(0, "car keys", "a pair of keys", 1);
+  Item inventory(0, "key", "key for a room, gotten form a npc", 1);
   std::cout << "Enter a name: ";
   std::cin >> name;
   description = "The player named " + name;
@@ -115,10 +115,6 @@ std::string Game::getMapDetails(std::vector<Room>& rms, int RoomID) {
   stuff += "Description: " +rms.at(RoomID).getRoomDescription();
   stuff += "\n";
   stuff += "Directions: " + rms.at(RoomID).getDirections();
-  if(rms.at(RoomID).getStringItem() != "") {
-    stuff += "\n";
-    stuff += "You see " + rms.at(RoomID).getStringItem();
-  }
   return stuff;
 }
 
@@ -176,8 +172,5 @@ void Game::loadMap(std::vector<Room>& room) {
 
 
 void Game::pickUpItem(Player* player, std::vector<Room>& room) {
-  if(player->getLocation() == 1) {
-  player->storeItem(room.at(1).getItem());
-  room.at(1).removeItem();
+  throw needs_implementation("Not implemented yet");
   }
-}
