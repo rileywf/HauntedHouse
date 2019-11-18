@@ -33,8 +33,8 @@ class Room {
   std::string getStringItem();
   void removeItem();
 
-  void setLock(); //Inital room setup and lock the door
-  bool CheckLock(); // RoomID input
+  void setLock();
+  bool CheckLock();
 
   void setNPC(NPC*);
 
@@ -47,7 +47,6 @@ class Room {
   bool isLocked;
   Item* item;
   NPC npc;
- // Enemy* enemy;
 };
 
 #endif  // INCLUDE_ROOM_H_

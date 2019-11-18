@@ -27,6 +27,7 @@ TEST(TestNPC, dialogueTest) {
   npcSpeech["Fred"] = 2;
   npcSpeech["George"] = 3;
   npcSpeech["Ginny"] = 4;
+  npcSpeech["Alfred"] = 5;
   EXPECT_EQ("I have nothing to say", a.getDialogue(npcSpeech, a.name));
   EXPECT_EQ("Leave this place!", b.getDialogue(npcSpeech, b.name));
   EXPECT_EQ("Hello World!", c.getDialogue(npcSpeech, c.name));

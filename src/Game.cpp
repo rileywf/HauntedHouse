@@ -33,6 +33,10 @@ void Game::run(Player* player, std::vector<Room>& room) {
     } else if (command == "move") {
       std::cin >> input;
       if (input == "north") {
+        if(player->getLocation() == 0) {
+          std::cout << "You go home, the mystery is never solved.  GAME OVER\n";
+          return;
+        }
         int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
                       NORTH);
         player->setLocation(theMove);

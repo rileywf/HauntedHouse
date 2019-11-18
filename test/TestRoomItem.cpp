@@ -17,7 +17,6 @@ TEST(TestRoomItem, TestsetInstrument) {
 TEST(TestRoomItem, TestsetFurniture) {
   std::map<std::string, int> test;
   RoomItem r(5, "Wardrobe", "The furniture in the room is a Wardrobe", 1);
-  std::string name;
   int it = 1;
   test["Wardrobe"] = 1;
   EXPECT_EQ(it, r.getFurniture(test));
