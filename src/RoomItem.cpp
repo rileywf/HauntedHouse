@@ -42,7 +42,6 @@ void RoomItem::setFurniture(std::map<std::string, int> item) {
     std::cout << "The Furniture in the room is the Wardrobe"<<std::endl;
   } else
     std::cout<< "The Furniture is locked!"<<std::endl;
-  item["Wardrobe"];
 }
 
 int RoomItem::getFurniture(std::map<std::string, int> item) {
