@@ -1,0 +1,28 @@
+build:
+  stage: build
+  script:
+    - make testgame
+  artifacts:
+    paths:
+       - testgame
+
+test:
+  stage: test
+  script:
+    - testgame
+
+pages:
+  stage: deploy
+  dependencies:
+    - test
+  script:
+    - make memcheck
+    - make coverage
+    - make static
+    - make style
+    - make docs
+  artifacts:
+    paths:
+      - coverage
+      - docs
+    expire_in: 14 days

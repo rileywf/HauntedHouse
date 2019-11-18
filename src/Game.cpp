@@ -1,0 +1,176 @@
+/*
+* CPSC 2720 Fall 2019
+* Copyright 2019 Riley Weasel Fat <riley.weaselfat@uleth.ca>
+*/
+#include <vector>
+#include <string>
+#include <iostream>
+#include "Game.h"
+#include "Room.h"
+#include "Item.h"
+#include "Player.h"
+#include "Character.h"
+
+void Game::run(Player* player, std::vector<Room>& room) {
+  player->setLocation(0);
+  bool isRunning = true;
+  std::string input;
+  std::string command;
+
+  while (isRunning == true) {
+    std::cout << "Enter a command: ";
+    std::cin >> command;
+    if (command == "create") {
+      std::cout << "this will reset your game" << std::endl << "continue? ";
+      std::cin >> input;
+      if (input == "yes") {
+        delete player;
+        player = createPlayer();
+        std::cout << player->getName();
+      }
+    } else if (command == "inventory") {
+      std::cout << player->showInventory();
+    } else if (command == "move") {
+      std::cin >> input;
+      if (input == "north") {
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+                      NORTH);
+        player->setLocation(theMove);
+        std::cout << "You move to " << room.at(theMove).getRoomName();
+      } else if (input == "south") {
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+                      SOUTH);
+        player->setLocation(theMove);
+        std::cout << "You move to " << room.at(theMove).getRoomName();
+      } else if (input == "east") {
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+                      EAST);
+        player->setLocation(theMove);
+        std::cout << "You move to " << room.at(theMove).getRoomName();
+      } else if (input == "west") {
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
+                      WEST);
+        player->setLocation(theMove);
+        std::cout << "You move to " << room.at(theMove).getRoomName();
+      } else {
+        std::cout << "Type in north, south, east, west to move\n"
+                  "Enter like -> move enter_Direction_Here" << std::endl;
+      }
+    } else if (command == "look") {
+      std::cout << getMapDetails(room, player->getLocation()) << std::endl;
+
+    } else if (command == "pickup") {
+      pickUpItem(player, room);
+    } else if (command== "savegame") {
+      std::cout << "TODO: needs implementation" << std::endl;
+      std::cin.clear();
+    } else if (command== "loadgame") {
+      std::cout << "TODO: needs implementation" << std::endl;
+      std::cin.clear();
+    } else if (command == "help") {
+      std::cout <<
+                "Commands are: create savegame, loadgame, inventory, move, look, pickup, help, exit"
+                << std::endl;
+    } else if (command == "exit") {
+      std::cout << "Would you like to end the game?(yes or no)";
+      std::cin >> input;
+      if (input=="yes" || input == "y") {
+        isRunning=false;
+      }
+    } else {
+      std::cout << "invalid command";
+    }
+    std::cout << std::endl;
+    std::cin.clear();
+  }
+}
+
+Player* Game::createPlayer() {
+  int id, health, atk, def;
+  std::string name;
+  std::string description;
+  Item inventory(0, "key", "key for a room, gotten form a npc", 1);
+  std::cout << "Enter a name: ";
+  std::cin >> name;
+  description = "The player named " + name;
+  id = 0;
+  health = 20;
+  atk = 8;
+  def = 4;
+  return new Player(id, name, description, health, atk, def, inventory);
+}
+NPC* Game::createNPC() {
+
+}
+
+Enemy* Game::createEnemy(int id, std::string name, std::string description,
+                         int health, int atk, int def) {
+  return new Enemy(id, name, description, health, atk, def);
+}
+
+std::string Game::getMapDetails(std::vector<Room>& rms, int RoomID) {
+  std::string stuff;
+  stuff += "Room:" + rms.at(RoomID).getRoomName();
+  stuff += "\n";
+  stuff += "Description: " +rms.at(RoomID).getRoomDescription();
+  stuff += "\n";
+  stuff += "Directions: " + rms.at(RoomID).getDirections();
+  return stuff;
+}
+
+void Game::battle(Player& a, Enemy& b) {
+  int attackResult;
+  std::cout<<"A battle with a "<<b.getName()<<" has begun!"<<std::endl;
+  while (b.getHP() > 0) {
+    attackResult = b.getHP() - ( a.getAtk() - b.getDef());
+    b.setHP(attackResult);
+    std::cout << "You attack " << b.getName() << " whose health is now " <<
+              b.getHP() << std::endl;
+    attackResult = a.getHP() - (b.getAtk() - a.getDef());
+    a.setHP(attackResult);
+    std::cout << b.getName() << " attacks you and your health is now " << a.getHP()
+              << std::endl;
+    if (a.getHP() == 0) {
+      break;
+    }
+  }
+}
+
+void Game::loadMap(std::vector<Room>& room) {
+
+  room.push_back(Room(0, "Lobby", "the Lobby", NOEXIT, SOUTH, EAST, WEST,
+                      nullptr));
+  room.push_back(Room(1, "Closet", "it's a closet", NOEXIT, NOEXIT, EAST, NOEXIT,
+                      nullptr));
+  room.push_back(Room(2, "Living Room", "Looks like a living room", NOEXIT, SOUTH,
+                      NOEXIT, WEST, nullptr));
+  room.push_back(Room(3, "Room 3", "Room3", NOEXIT, SOUTH, EAST, NOEXIT,
+                      nullptr));
+  room.push_back(Room(4, "Room4", "Room4", NOEXIT, SOUTH, NOEXIT, WEST, nullptr));
+  room.push_back(Room(5, "Kitchen", "The Kitchen", NOEXIT, SOUTH, EAST, NOEXIT,
+                      nullptr));
+  room.push_back(Room(6, "north dining hall", "It's a big dining hall", NORTH,
+                      SOUTH, NOEXIT, WEST, nullptr));
+  room.push_back(Room(7, "Room7", "Room7", NORTH, NOEXIT, EAST, NOEXIT, nullptr));
+  room.push_back(Room(8, "Room8", "Room8", NORTH, NOEXIT, NOEXIT, WEST, nullptr));
+  room.push_back(Room(9, "Room9", "Room9", NORTH, SOUTH, NOEXIT, NOEXIT,
+                      nullptr));
+  room.push_back(Room(10, "room 10", "Room10", NORTH, NOEXIT, EAST, NOEXIT,
+                      nullptr));
+  room.push_back(Room(11, "south dinging hall", "It's a bib dining hall", NORTH,
+                      NOEXIT, EAST, WEST, nullptr));
+  room.push_back(Room(12, "Hallway", "long hallway", NOEXIT, NOEXIT, EAST, WEST,
+                      nullptr));
+  room.push_back(Room(13, "Bedroom", "You're in a bedroom", NOEXIT, NOEXIT,
+                      NOEXIT, WEST, nullptr));
+  room.push_back(Room(14, "room 14", "Room14", NORTH, NOEXIT, NOEXIT, NOEXIT,
+                      nullptr));
+  room.at(13).setLock();
+  room.at(12).setItem(new Item(23, "Keys", "keys for a room", 1));
+  room.at(1).setItem(new Item(14, "flashlight", "it's a flashlight", 600));
+}
+
+
+void Game::pickUpItem(Player* player, std::vector<Room>& room) {
+  throw needs_implementation("Not implemented yet");
+  }
