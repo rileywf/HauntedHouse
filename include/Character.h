@@ -36,7 +36,7 @@ class Character {
   void setDef(const int& d);
   int getDef() const;
 
-  void storeItem(const Item& item);
+  void storeItem(Item item);
   void removeItem(const Item& item);
   std::string showInventory();
 

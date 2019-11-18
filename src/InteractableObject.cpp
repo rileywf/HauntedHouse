@@ -1,5 +1,10 @@
+/*
+* CPSC 2720 Fall 2019
+* Copyright 2019 Riley Weasel Fat <riley.weaselfat@uleth.ca>
+*/
 #include "InteractableObject.h"
 #include <iostream>
+InteractableObject::InteractableObject() {}
 
 InteractableObject::InteractableObject(int objectId, std::string objectName,
                                        std::string objectDescription) {

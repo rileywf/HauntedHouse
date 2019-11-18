@@ -89,21 +89,19 @@ int Character::getDef() const {
   return this->def;
 }
 
-void Character::storeItem(const Item& item) {
+void Character::storeItem(Item item) {
   this->inventory.push_back(item);
 }
 
 void Character::removeItem(const Item& item) {
-/*  auto it = std::find_if(this->inventory.begin(), this->inventory.end(),
-                         [&](const Item& myitem){return myitem.id == item.id;});*/
-                         ///TODO IMPLEMENT ME
+  throw needs_implementation("removeItem() not implemented");
 }
 
 std::string Character::showInventory() {
   std::string invn;
   if(!this->inventory.empty()) {
 
-    for(int i=0; i<inventory.size(); i++) {
+    for(unsigned int i=0; i<inventory.size(); i++) {
       invn += inventory[i].getItemName();
       invn += "\n";
     }

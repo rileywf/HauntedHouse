@@ -7,12 +7,13 @@
 #include <string>
 #include <vector>
 #include "Player.h"
+#include "RoomItem.h"
 #include "Enemy.h"
 #include "Room.h"
 
 class Game {
  public:
-  void run(Player*, Room*, std::vector<Room>&);
+  void run(Player*, std::vector<Room>&);
   void movePlayer(std::vector<Room>&, int, int, DIRECTION);
   Player* createPlayer();
   Enemy* createEnemy(int, std::string, std::string,
@@ -20,6 +21,7 @@ class Game {
   std::string getMapDetails(std::vector<Room>&, int);
   void battle(Player&, Enemy&);
   void loadMap(std::vector<Room>&);
+  void pickUpItem(Player*, std::vector<Room>&);
 };
 
 #endif  // INCLUDE_GAME_H_
