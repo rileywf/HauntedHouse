@@ -51,7 +51,10 @@ int main(void) {
   std::cout << "press enter to continue...\n";
   std::cin.get();
 
-  Player* player =  game.createPlayer();
+  std::string name;
+  std::cout << "Enter a name: ";
+  std::cin >> name;
+  Player* player =  game.createPlayer(name);
   std::vector<Room> room;
   Item item;
   game.loadMap(room);

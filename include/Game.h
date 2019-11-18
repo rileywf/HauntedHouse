@@ -15,15 +15,13 @@
 class Game {
  public:
   void run(Player*, std::vector<Room>&);
-  void movePlayer(std::vector<Room>&, int, int, DIRECTION);
-  Player* createPlayer();
-  Enemy* createEnemy(int, std::string, std::string,
-                         int, int, int);
-  NPC* createNPC();
+  Player* createPlayer(std::string);
+  void createEnemy();
+  void createNPC();
   std::string getMapDetails(std::vector<Room>&, int);
   void battle(Player&, Enemy&);
   void loadMap(std::vector<Room>&);
-  void pickUpItem(Player*, std::vector<Room>&);
+  void pickUpItem();
 };
 
 #endif  // INCLUDE_GAME_H_
