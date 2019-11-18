@@ -24,7 +24,7 @@ class Game {
   * @param \string the name of the player
   * @return a pointer to the player
   */
-  Player* createPlayer(std::string);
+  Player createPlayer(std::string);
 
   /**
   * @brief Creates the Enemy

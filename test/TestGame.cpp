@@ -78,7 +78,6 @@ TEST(TestGame, getMapDetails) {
   mp = game.getMapDetails(rms, 0);
   EXPECT_EQ("Room:Lobby\nDescription: the Lobby\nDirections: [south east west]",
              mp);
-
 }
 
 TEST(TestGame, createEnemy) {

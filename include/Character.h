@@ -96,10 +96,9 @@ class Character {
   void storeItem(const Item& item);
   /**
   * @brief Function to remove an Item
-  * @param \item const Item& item takes a constant
   * class object that is by reference
   */
-  void removeItem(const Item& item);
+  void removeItem();
   /**
   * @brief Function to show items int inventory
   * @return Returns a string variable for the item

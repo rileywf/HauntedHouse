@@ -12,13 +12,13 @@
 #include "Player.h"
 #include "Character.h"
 
-void Game::run(Player& player, std::vector<Room>& room) {
-  player.setLocation(0);
+void Game::run(Player* player, std::vector<Room>& room) {
+  player->setLocation(0);
   bool isRunning = true;
   std::string input;
   std::string command;
 
-  while (isRunning == true && player.getHP() >= 0) {
+  while (isRunning == true && player->getHP() >= 0) {
     std::cout << "Enter a command: ";
     std::cin >> command;
     if (command == "create") {
@@ -26,43 +26,43 @@ void Game::run(Player& player, std::vector<Room>& room) {
       std::cin >> input;
       if (input == "yes") {
         std::cin >> input;
-        player = createPlayer(input);
-        std::cout << player.getName();
+        *player = createPlayer(input);
+        std::cout << player->getName();
       }
     } else if (command == "inventory") {
-      std::cout << player.showInventory();
+      std::cout << player->showInventory();
     } else if (command == "move") {
       std::cin >> input;
       if (input == "north") {
-        if (player.getLocation() == 0) {
+        if (player->getLocation() == 0) {
           std::cout << "You go home, the mystery is never solved.  GAME OVER\n";
           return;
         }
-        int theMove = room.at(player.getLocation()).getNextID(player.getLocation(),
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
                       NORTH);
-        player.setLocation(theMove);
+        player->setLocation(theMove);
         std::cout << "You move to " << room.at(theMove).getRoomName();
       } else if (input == "south") {
-        int theMove = room.at(player.getLocation()).getNextID(player.getLocation(),
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
                       SOUTH);
-        player.setLocation(theMove);
+        player->setLocation(theMove);
         std::cout << "You move to " << room.at(theMove).getRoomName();
       } else if (input == "east") {
-        int theMove = room.at(player.getLocation()).getNextID(player.getLocation(),
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
                       EAST);
-        player.setLocation(theMove);
+        player->setLocation(theMove);
         std::cout << "You move to " << room.at(theMove).getRoomName();
       } else if (input == "west") {
-        int theMove = room.at(player.getLocation()).getNextID(player.getLocation(),
+        int theMove = room.at(player->getLocation()).getNextID(player->getLocation(),
                       WEST);
-        player.setLocation(theMove);
+        player->setLocation(theMove);
         std::cout << "You move to " << room.at(theMove).getRoomName();
       } else {
         std::cout << "Type in north, south, east, west to move\n"
                   "Enter like -> move enter_Direction_Here" << std::endl;
       }
     } else if (command == "look") {
-      std::cout << getMapDetails(room, player.getLocation()) << std::endl;
+      std::cout << getMapDetails(room, player->getLocation()) << std::endl;
 
     } else if (command == "pickup") {
       pickUpItem();
@@ -104,8 +104,10 @@ Player Game::createPlayer(std::string name) {
   health = 20;
   atk = 8;
   def = 4;
-  return Player(id, name, description, health, atk, def, inventory);
+  Player player(id, name, description, health, atk, def, inventory);
+  return player;
 }
+
 void Game::createNPC() {
   throw needs_implementation("createNPC() not implemented");
 }

@@ -98,7 +98,7 @@ void Character::storeItem(const Item& item) {
   this->inventory.push_back(item);
 }
 
-void Character::removeItem(const Item& item) {
+void Character::removeItem() {
   throw needs_implementation("removeItem() not implemented");
 }
 
