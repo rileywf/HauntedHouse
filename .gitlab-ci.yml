@@ -1,15 +1,15 @@
 build:
   stage: build
   script:
-    - make test
+    - make testgame
   artifacts:
-    path:
-      - test
+    paths:
+       - testgame
 
 test:
   stage: test
   script:
-    - test
+    - testgame
 
 pages:
   stage: deploy
