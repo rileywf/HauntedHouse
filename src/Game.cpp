@@ -65,7 +65,8 @@ void Game::run(Player* player, std::vector<Room>& room) {
       std::cout << getMapDetails(room, player->getLocation()) << std::endl;
 
     } else if (command == "pickup") {
-      pickUpItem();
+      std::cout << "TODO: needs implementation" << std::endl;
+      std::cin.clear();
     } else if (command== "savegame") {
       std::cout << "TODO: needs implementation" << std::endl;
       std::cin.clear();
@@ -74,7 +75,7 @@ void Game::run(Player* player, std::vector<Room>& room) {
       std::cin.clear();
     } else if (command == "help") {
       std::cout <<
-                "Commands are: create savegame, loadgame, inventory, move, look, pickup, help, exit"
+                "Commands are: create, savegame, loadgame, inventory, move, look, pickup, help, exit"
                 << std::endl;
     } else if (command == "exit") {
       std::cout << "Would you like to end the game?(yes or no)";
