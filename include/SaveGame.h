@@ -16,8 +16,9 @@ class SaveGame{
  public:
   SaveGame() {}
   ~SaveGame() {}
-  void Save(std::ifstream& os);
-
+  std::string getSave();
+  void setSave(std::string);
+  void Save(std::ifstream&);
  protected:
   std::string fileName;
 };
