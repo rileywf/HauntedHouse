@@ -28,7 +28,7 @@ int main(void) {
 
   std::string name;
   std::cout << "Enter a name: ";
-  std::cin >> name;
+  getline(std::cin, name);
   Player player =  game.createPlayer(name);
   Player* p = &player;
   std::vector<Room> room;
