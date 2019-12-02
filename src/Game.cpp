@@ -112,11 +112,11 @@ Player Game::createPlayer(std::string name) {
 }
 
 void Game::createNPC() {
-  throw needs_implementation("createNPC() not implemented");
+  std::cout << "Needs implementation" << std::endl;
 }
 
 void Game::createEnemy() {
-    throw needs_implementation("createEnemy() not implemented");
+    std::cout << "Needs implementation" << std::endl;
 }
 
 std::string Game::getMapDetails(std::vector<Room>& rms, int RoomID) {
@@ -182,7 +182,7 @@ void Game::loadMap(std::vector<Room>& room) {
 
 
 void Game::pickUpItem() {
-  throw needs_implementation("Not implemented yet");
+  std::cout << "Needs implementation" << std::endl;
 }
 
 void Game::printDialogue(int file) {
