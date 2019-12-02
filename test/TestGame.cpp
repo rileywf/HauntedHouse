@@ -57,7 +57,7 @@ TEST(TestGame, TestBattle) {
 
 TEST(TestGame, pickUpItem) {
   Game game;
-  EXPECT_THROW(game.pickUpItem(), needs_implementation);
+  EXPECT_EQ("Needs implementation", game.pickUpItem());
 }
 
 TEST(TestGame, createNPC) {

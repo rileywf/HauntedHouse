@@ -63,7 +63,7 @@ class Game {
   /**
   * @brief Function is used to pick up items
   */
-  void pickUpItem();
+  std::string pickUpItem();
 };
 
 #endif  // INCLUDE_GAME_H_
