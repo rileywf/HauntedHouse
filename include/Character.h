@@ -108,6 +108,9 @@ class Character {
   * @brief Function to set Location
   * @param \id takes an integer variable for location
   */
+  std::vector<Item> getInventory();
+
+
   void setLocation(int);
   /**
   * @brief Function to get Characters Location
@@ -150,7 +153,7 @@ class Character {
    * Integer variable to store Current location
    * of the Character
    */
-  int currentLocation;
+  int currentLocation = 0;
 };
 
 #endif  // INCLUDE_CHARACTER_H_

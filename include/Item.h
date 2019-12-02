@@ -26,6 +26,8 @@ class Item : InteractableObject {
   * @param const int& m to store itemUse
   */
   void setItemUse(const int& m);
+  int getItemID();
+  int getItemUse();
   std::string getItemName();
   std::string getDescription();
 

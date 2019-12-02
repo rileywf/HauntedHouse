@@ -117,6 +117,10 @@ std::string Character::showInventory() {
   return invn;
 }
 
+std::vector<Item> Character::getInventory() {
+  return inventory;
+}
+
 
 void Character::setLocation(int id){
   this->currentLocation = id;

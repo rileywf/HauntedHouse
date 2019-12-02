@@ -9,10 +9,12 @@
 #include "Game.h"
 #include "Room.h"
 #include "Item.h"
+#include "SaveGame.h"
 #include "Player.h"
 #include "Character.h"
 
 void Game::run(Player* player, std::vector<Room>& room) {
+  SaveGame save;
   player->setLocation(0);
   bool isRunning = true;
   std::string input;
@@ -68,7 +70,7 @@ void Game::run(Player* player, std::vector<Room>& room) {
       std::cout << "TODO: needs implementation" << std::endl;
       std::cin.clear();
     } else if (command== "savegame") {
-      std::cout << "TODO: needs implementation" << std::endl;
+      save.setSave(player);
       std::cin.clear();
     } else if (command== "loadgame") {
       std::cout << "TODO: needs implementation" << std::endl;

@@ -10,14 +10,16 @@
 #include <iostream>
 #include <string>
 #include "Character.h"
-
+#include "Player.h"
+#include "Room.h"
+#include "Game.h"
 
 class SaveGame{
  public:
   SaveGame() {}
   ~SaveGame() {}
   std::string getSave();
-  void setSave(std::string);
+  void setSave(Player*);
   void Save(std::ifstream&);
  protected:
   std::string fileName;
