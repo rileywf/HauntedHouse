@@ -94,16 +94,28 @@ int Room::getNextID (int roomID, DIRECTION types) {
       return 6;
     else if (types == WEST)
       return 1;
-    else if (types == EAST) {
+    else if (types == EAST)
       return 2;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 0;
     }
   } else if (roomID == 1) {
-    return 0;
+    if (types == EAST)
+      return 0;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 1;
+    }
   } else if (roomID == 2) {
     if (types == SOUTH)
       return 7;
-    else
+    else if (types == WEST)
       return 0;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 2;
+    }
   } else if (roomID == 3) {
     if (types == SOUTH)
       return 8;
@@ -112,73 +124,114 @@ int Room::getNextID (int roomID, DIRECTION types) {
   } else if (roomID == 4) {
     if (types == SOUTH)
       return 9;
-    else
+    else if (types == WEST)
       return 3;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 4;
+    }
   } else if (roomID == 5) {
     if (types == SOUTH)
       return 10;
-    else
+    else if (types == EAST)
       return 6;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 5;
+    }
   } else if (roomID == 6) {
     if (types == NORTH)
       return 0;
     else if (types == SOUTH)
       return 11;
-    else
+    else if (types == WEST)
       return 5;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 6;
+    }
   } else if (roomID == 7) {
     if (types == NORTH)
       return 2;
-    else
+    else if (types == EAST)
       return 8;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 7;
+    }
   } else if (roomID == 8) {
     if (types == NORTH)
       return 3;
-    else
+    else if (types == EAST)
       return 7;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 8;
+    }
   } else if (roomID == 9) {
     if (types == NORTH)
       return 4;
-    else
-    if(types == SOUTH) {
-      if(this->CheckLock() == true) {
+    else if (types == SOUTH) {
+      if (this->CheckLock() == true) {
         std::string input;
         std::cout << "The Room is locked!" << std::endl;
         std::cout << "Want to try your using your key?(yes or no): ";
         std::cin >> input;
-        if(input == "yes" || input == "y") {
-            this->CheckLock() == false;
-            return 14;
+        if (input == "yes" || input == "y") {
+          this->CheckLock() == false;
+          return 14;
         }
         return 9;
       } else {
+        std::cout<<"You cannot move in that direction!"<<std::endl;
         return 14;
       }
     }
   } else if (roomID == 10) {
     if (types == NORTH)
       return 5;
-    else
+    else if (types == EAST)
       return 11;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 10;
+    }
   } else if (roomID == 11) {
     if (types == NORTH)
       return 6;
     else if (types == EAST)
       return 12;
-    else
+    else if (types == WEST)
       return 10;
+    else
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+    return 11;
   } else if (roomID == 12) {
     if (types == EAST)
       return 13;
-    else
+    else if (types == EAST)
       return 11;
-  } else if (roomID == 13) {
-    return 12;
-  } else if (roomID == 14) {
-      return 9;
-    } else {
-      throw room_error("Something happened that shouldn't have happened!!");
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 12;
     }
+  } else if (roomID == 13) {
+    if (types == WEST)
+      return 12;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 13;
+    }
+  } else if (roomID == 14) {
+    if (types == NORTH)
+      return 9;
+    else {
+      std::cout<<"You cannot move in that direction!"<<std::endl;
+      return 14;
+    }
+  } else {
+    throw room_error("Something happened that shouldn't have happened!!");
+  }
   return 0;
 }
 
