@@ -96,7 +96,7 @@ void Game::run(Player* player, std::vector<Room>& room) {
 Player Game::createPlayer(std::string name) {
   int id, health, atk, def;
   std::string description;
-  Item inventory(0, "key", "key for a room, gotten form a npc", 1);
+  Item inventory(0, "key", "key for a room, gotten from a npc", 1);
 
   if (name == "") {
     std::cout << "No name was selected, making default name" << std::endl;
